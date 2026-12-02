@@ -22,7 +22,7 @@ body {
 body {
   color: var(--ink);
   background: #ffffff url("../assets/images/babycare-login-background.png") center center / cover no-repeat;
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
 }
 
 button,
@@ -190,7 +190,6 @@ h1 {
 }
 
 .password-icon {
-  font-size: 14px;
   line-height: 1;
 }
 
@@ -220,8 +219,32 @@ h1 {
 }
 
 .form-options a,
-.access-request a {
+.access-request a,
+.forgot-password-link,
+.request-access-link {
   font-weight: 600;
+}
+
+.forgot-password-link,
+.request-access-link {
+  padding: 0;
+  color: var(--blue);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.forgot-password-link:hover,
+.request-access-link:hover {
+  text-decoration: underline;
+}
+
+.forgot-password-link:focus-visible,
+.request-access-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
 
 .primary-button {

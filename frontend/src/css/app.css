@@ -27,7 +27,7 @@
   justify-items: center;
   gap: 14px;
   color: var(--babycare-ink);
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.2px;
@@ -87,7 +87,7 @@
   background: var(--babycare-ink);
   border-radius: 8px;
   box-shadow: 0 12px 30px rgba(24, 39, 88, 0.2);
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
   font-size: 12px;
   opacity: 0;
   pointer-events: none;

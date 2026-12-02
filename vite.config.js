@@ -2,6 +2,8 @@ import { defineConfig } from 'vite';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -10,8 +12,6 @@ const FRONTEND_SRC = path.resolve(FRONTEND_ROOT, 'src');
 
 // Mapeamento de rotas MPA para arquivos HTML no desenvolvimento
 const PAGINAS_MPA = {
-  login: 'src/pages/login/index.html',
-  dashboard: 'src/pages/dashboard/index.html',
   produtos: 'src/pages/produtos/index.html',
   estoque: 'src/pages/estoque/index.html',
   recebimentos: 'src/pages/recebimentos/index.html',
@@ -78,6 +78,18 @@ function mpaMiddleware() {
         const partes = caminho.split('/').filter(Boolean);
         const rota = (partes[0] || 'login').replace(/\.(?:js|html)$/, '');
 
+        if (
+          ['login', 'dashboard'].includes(rota) &&
+          [
+            `/${rota}`,
+            `/${rota}/`,
+            `/${rota}.html`,
+          ].includes(caminho)
+        ) {
+          req.url = `/index.html${url.slice(caminho.length)}`;
+          return next();
+        }
+
         // Se a rota corresponde a uma página MPA conhecida
         if (PAGINAS_MPA[rota]) {
           const arquivoModulo = path.resolve(FRONTEND_SRC, 'pages', rota, `${rota}.js`);
@@ -122,7 +134,10 @@ export default defineConfig({
     outDir: path.resolve(FRONTEND_ROOT, 'dist'),
     emptyOutDir: true,
     rollupOptions: {
-      input: ENTRADAS_MPA,
+      input: {
+        app: path.resolve(FRONTEND_ROOT, 'index.html'),
+        ...ENTRADAS_MPA,
+      },
     },
   },
 
@@ -147,7 +162,7 @@ export default defineConfig({
     },
   },
 
-  plugins: [mpaMiddleware()],
+  plugins: [react(), tailwindcss(), mpaMiddleware()],
 
   resolve: {
     alias: {

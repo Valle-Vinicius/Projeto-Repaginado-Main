@@ -120,6 +120,14 @@ window.addEventListener('load', esconderCarregamento);
 
 async function inicializar() {
   await atualizarUsuario();
+  const statusUrl = new URLSearchParams(window.location.search).get('status');
+  if (
+    statusUrl &&
+    [...$('#validityStatus').options].some((opcao) => opcao.value === statusUrl)
+  ) {
+    estado.status = statusUrl;
+    $('#validityStatus').value = statusUrl;
+  }
   await carregar();
 }
 

@@ -330,6 +330,11 @@ async function carregarProdutos() {
   if (persistidos.status !== undefined) productElements.status.value = persistidos.status;
   if (persistidos.stock !== undefined) productElements.stock.value = persistidos.stock;
   if (persistidos.pagina !== undefined) paginaAtual = Math.max(1, Number(persistidos.pagina) || 1);
+  const buscaUrl = new URLSearchParams(window.location.search).get('busca');
+  if (buscaUrl !== null) {
+    productElements.search.value = buscaUrl;
+    paginaAtual = 1;
+  }
 
   mostrarCarregamento('Consultando produtos no banco...');
   try {

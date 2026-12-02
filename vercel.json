@@ -12,10 +12,10 @@
     }
   ],
   "rewrites": [
-    { "source": "/login", "destination": "/src/pages/login/index.html" },
-    { "source": "/login.html", "destination": "/src/pages/login/index.html" },
-    { "source": "/dashboard", "destination": "/src/pages/dashboard/index.html" },
-    { "source": "/dashboard.html", "destination": "/src/pages/dashboard/index.html" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/login.html", "destination": "/index.html" },
+    { "source": "/dashboard", "destination": "/index.html" },
+    { "source": "/dashboard.html", "destination": "/index.html" },
     { "source": "/produtos", "destination": "/src/pages/produtos/index.html" },
     { "source": "/produtos.html", "destination": "/src/pages/produtos/index.html" },
     { "source": "/estoque", "destination": "/src/pages/estoque/index.html" },

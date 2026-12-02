@@ -459,6 +459,14 @@ async function carregarEstoque() {
   if (persistidos.categoriaId !== undefined) estoqueElementos.categoria.value = persistidos.categoriaId;
   if (persistidos.status !== undefined) estoqueElementos.status.value = persistidos.status;
   if (persistidos.ordenacao !== undefined) estoqueElementos.ordenacao.value = persistidos.ordenacao;
+  const parametrosUrl = new URLSearchParams(window.location.search);
+  const statusUrl = parametrosUrl.get('status');
+  if (
+    statusUrl &&
+    [...estoqueElementos.status.options].some((opcao) => opcao.value === statusUrl)
+  ) {
+    estoqueElementos.status.value = statusUrl;
+  }
 
   mostrarCarregamento('Consultando estoque no banco...');
   try {
@@ -481,6 +489,10 @@ async function carregarEstoque() {
     );
 
     estoqueElementos.alerta.hidden = true;
+    const acaoUrl = parametrosUrl.get('acao')?.toUpperCase();
+    if (acaoUrl === 'ENTRADA' || acaoUrl === 'SAIDA') {
+      abrirModal(acaoUrl);
+    }
   } catch (erro) {
     definirMetricas();
     estoqueDados = {
