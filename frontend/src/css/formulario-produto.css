@@ -1,10 +1,10 @@
 :root {
-  --form-blue: var(--baby-blue, #4f7bea);
-  --form-navy: var(--baby-navy, #142e55);
-  --form-ink: var(--ink, #17233f);
-  --form-muted: var(--muted, #7d879c);
-  --form-line: #e6ebf3;
-  --form-surface: #f3f6fb;
+  --form-blue: var(--bc-primary);
+  --form-navy: var(--baby-navy);
+  --form-ink: var(--bc-text);
+  --form-muted: var(--bc-text-muted);
+  --form-line: var(--bc-border);
+  --form-surface: var(--bc-background);
 }
 
 html,
@@ -39,37 +39,16 @@ body {
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: 160px;
+  min-height: 132px;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   overflow: hidden;
   margin-bottom: 20px;
-  padding: 28px 32px;
-  background:
-    radial-gradient(
-      circle at 84% 8%,
-      rgba(116, 153, 255, 0.26),
-      transparent 25%
-    ),
-    linear-gradient(118deg, #142e55 0%, #1c3e70 58%, #315c9e 100%);
-  border-radius: 20px;
-  box-shadow: 0 18px 38px rgba(20, 46, 85, 0.15);
-}
-
-.form-heading::after {
-  position: absolute;
-  z-index: -1;
-  right: 9%;
-  bottom: -178px;
-  width: 290px;
-  height: 290px;
-  content: "";
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 35px rgba(255, 255, 255, 0.035),
-    0 0 0 72px rgba(255, 255, 255, 0.025);
+  padding: 22px 24px;
+  background: var(--bc-primary);
+  border-radius: var(--bc-radius-md);
+  box-shadow: var(--bc-shadow-sm);
 }
 
 .form-heading-copy {
@@ -80,7 +59,7 @@ body {
 
 .form-heading .eyebrow {
   margin: 0;
-  color: #a9c1ff;
+  color: var(--bc-primary-soft);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.17em;
@@ -88,8 +67,8 @@ body {
 
 .form-heading h2 {
   margin: 10px 0 7px;
-  color: #ffffff;
-  font-family: "Poppins", Arial, sans-serif;
+  color: var(--bc-surface);
+  font-family: var(--bc-font-ui);
   font-size: clamp(24px, 2.2vw, 32px);
   font-weight: 600;
   letter-spacing: -0.045em;
@@ -114,7 +93,7 @@ body {
   justify-content: center;
   gap: 8px;
   padding: 0 13px;
-  color: #e7eeff;
+  color: var(--bc-primary-soft);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 10px;
@@ -127,7 +106,7 @@ body {
 }
 
 .secondary-action:hover {
-  color: #ffffff;
+  color: var(--bc-surface);
   background: rgba(255, 255, 255, 0.15);
   border-color: rgba(255, 255, 255, 0.36);
   text-decoration: none;
@@ -156,7 +135,7 @@ body {
   min-width: 0;
   overflow: visible;
   padding: 24px;
-  background: #ffffff;
+  background: var(--bc-surface);
   border: 1px solid var(--form-line);
   border-radius: 16px;
   box-shadow: 0 9px 24px rgba(31, 55, 103, 0.045);
@@ -181,30 +160,30 @@ body {
   height: 36px;
   flex: 0 0 auto;
   place-items: center;
-  color: #426bc4;
-  background: #edf2ff;
-  border: 1px solid #e0e9ff;
+  color: var(--bc-primary);
+  background: var(--bc-primary-soft);
+  border: 1px solid var(--bc-primary-soft);
   border-radius: 11px;
   font-size: 10px;
   font-weight: 800;
 }
 
 .form-card:nth-child(2) .form-step {
-  color: #288864;
-  background: #eaf8f1;
-  border-color: #def1e8;
+  color: var(--bc-success);
+  background: var(--bc-success-soft);
+  border-color: var(--bc-success-soft);
 }
 
 .validity-card .form-step {
-  color: #b9782e;
-  background: #fff3e2;
-  border-color: #ffecd2;
+  color: var(--bc-warning);
+  background: var(--bc-warning-soft);
+  border-color: var(--bc-warning-soft);
 }
 
 .form-card-heading h3 {
   margin: 0;
-  color: #1b2f4e;
-  font-family: "Poppins", Arial, sans-serif;
+  color: var(--bc-text);
+  font-family: var(--bc-font-ui);
   font-size: 14px;
   font-weight: 600;
 }
@@ -244,14 +223,14 @@ body {
 
 .field label,
 .field-label {
-  color: #56647d;
+  color: var(--bc-text-secondary);
   font-size: 10px;
   font-weight: 700;
 }
 
 .field label span,
 .field-label span {
-  color: #cf5a66;
+  color: var(--bc-danger);
 }
 
 .field input,
@@ -259,11 +238,11 @@ body {
 .field textarea {
   width: 100%;
   color: var(--form-ink);
-  background: #f8fafd;
-  border: 1px solid #e4e9f1;
+  background: var(--bc-surface-subtle);
+  border: 1px solid var(--bc-border);
   border-radius: 9px;
   outline: 0;
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: var(--bc-font-ui);
   font-size: 11px;
   transition:
     border-color 160ms ease,
@@ -286,40 +265,40 @@ body {
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #a3adbe;
+  color: var(--bc-text-muted);
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  background: #ffffff;
-  border-color: #9fb6f1;
-  box-shadow: 0 0 0 3px #edf2ff;
+  background: var(--bc-surface);
+  border-color: var(--bc-primary-soft);
+  box-shadow: 0 0 0 3px var(--bc-primary-soft);
 }
 
 .field input.invalid,
 .field select.invalid,
 .field textarea.invalid {
-  border-color: #de7981;
-  box-shadow: 0 0 0 3px #fff0f1;
+  border-color: var(--bc-danger);
+  box-shadow: 0 0 0 3px var(--bc-danger-soft);
 }
 
 .field > small:not(.field-error):not(.contador-caracteres) {
-  color: #8d99ad;
+  color: var(--bc-text-muted);
   font-size: 9px;
   line-height: 1.45;
 }
 
 .field-error {
   min-height: 12px;
-  color: #c6505e;
+  color: var(--bc-danger);
   font-size: 9px;
   line-height: 1.35;
 }
 
 .product-form .contador-caracteres {
   margin-top: -3px;
-  color: #97a2b3;
+  color: var(--bc-text-muted);
   font-size: 9px;
   line-height: 1.2;
   text-align: right;
@@ -331,9 +310,9 @@ body {
   gap: 9px;
   margin-top: 18px;
   padding: 11px 12px;
-  color: #586d94;
-  background: #f2f6ff;
-  border: 1px solid #e0e9ff;
+  color: var(--bc-text-secondary);
+  background: var(--bc-primary-soft);
+  border: 1px solid var(--bc-primary-soft);
   border-radius: 10px;
 }
 
@@ -343,9 +322,9 @@ body {
   height: 19px;
   flex: 0 0 auto;
   place-items: center;
-  color: #426bc4;
-  background: #ffffff;
-  border: 1px solid #c8d7fc;
+  color: var(--bc-primary);
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-primary-soft);
   border-radius: 50%;
   font-size: 10px;
   font-weight: 800;
@@ -374,9 +353,9 @@ body {
   align-items: center;
   gap: 7px;
   padding: 0 11px;
-  color: #69758a;
-  background: #f8fafd;
-  border: 1px solid #e6ebf2;
+  color: var(--bc-text-secondary);
+  background: var(--bc-surface-subtle);
+  border: 1px solid var(--bc-border);
   border-radius: 9px;
   cursor: pointer;
   font-size: 10px;
@@ -384,8 +363,8 @@ body {
 }
 
 .radio-option:focus-within {
-  border-color: #9fb6f1;
-  box-shadow: 0 0 0 3px #edf2ff;
+  border-color: var(--bc-primary-soft);
+  box-shadow: 0 0 0 3px var(--bc-primary-soft);
 }
 
 .radio-option input {
@@ -414,15 +393,15 @@ body {
 .form-actions .secondary-action {
   min-height: 42px;
   padding: 0 16px;
-  color: #53627a;
-  background: #ffffff;
-  border-color: #e0e6ef;
+  color: var(--bc-text-secondary);
+  background: var(--bc-surface);
+  border-color: var(--bc-border);
 }
 
 .form-actions .secondary-action:hover {
-  color: #365eaa;
-  background: #f7f9fd;
-  border-color: #d3dfff;
+  color: var(--bc-primary);
+  background: var(--bc-surface-subtle);
+  border-color: var(--bc-primary-soft);
 }
 
 .form-actions .primary-action {
@@ -432,13 +411,13 @@ body {
   align-items: center;
   justify-content: center;
   padding: 0 18px;
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--form-blue) 0%, #3d68d9 100%);
+  color: var(--bc-surface);
+  background: var(--bc-primary);
   border: 0;
-  border-radius: 10px;
-  box-shadow: 0 8px 18px rgba(79, 123, 234, 0.2);
+  border-radius: var(--bc-radius-sm);
+  box-shadow: none;
   cursor: pointer;
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: var(--bc-font-ui);
   font-size: 11px;
   font-weight: 800;
   line-height: 1;
@@ -480,17 +459,17 @@ body {
 .form-message {
   min-height: 18px;
   margin: -7px 0 0;
-  color: #bf4e5b;
+  color: var(--bc-danger);
   font-size: 10px;
   text-align: right;
 }
 
 .form-message.success {
-  color: #2a8b64;
+  color: var(--bc-success);
 }
 
 .form-message.error {
-  color: #bf4e5b;
+  color: var(--bc-danger);
 }
 
 @media (max-width: 1100px) {

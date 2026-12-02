@@ -17,16 +17,16 @@
 }
 .validade-heading p:not(.section-kicker) {
   margin: 5px 0 0;
-  color: #7d899d;
+  color: var(--bc-text-muted);
   font-size: 12px;
 }
 .validade-button {
   height: 34px;
   padding: 0 13px;
-  border: 1px solid #dfe6f0;
+  border: 1px solid var(--bc-border);
   border-radius: 8px;
-  background: #fff;
-  color: #2e5bd6;
+  background: var(--bc-surface);
+  color: var(--bc-primary);
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -40,41 +40,41 @@
 .validade-metrics article {
   min-height: 94px;
   padding: 17px 18px;
-  background: #fff;
-  border: 1px solid #e6ebf3;
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-border);
   border-radius: 14px;
   box-shadow: 0 10px 30px rgba(35, 52, 84, 0.06);
 }
 .validade-metrics span {
   display: block;
-  color: #7d899d;
+  color: var(--bc-text-muted);
   font-size: 11px;
 }
 .validade-metrics strong {
   display: block;
   margin: 7px 0 2px;
-  color: #24334d;
+  color: var(--bc-text);
   font:
     600 23px Poppins,
     sans-serif;
 }
 .validade-metrics small {
-  color: #a0aaba;
+  color: var(--bc-text-muted);
   font-size: 10px;
 }
 .validade-metrics .danger-card strong {
-  color: #c84b58;
+  color: var(--bc-danger);
 }
 .validade-metrics .critical-card strong {
-  color: #d48d25;
+  color: var(--bc-warning);
 }
 .validade-metrics .attention-card strong {
-  color: #b98a27;
+  color: var(--bc-warning);
 }
 .validade-panel {
   padding: 18px 20px;
-  background: #fff;
-  border: 1px solid #e6ebf3;
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-border);
   border-radius: 14px;
   box-shadow: 0 10px 30px rgba(35, 52, 84, 0.06);
 }
@@ -92,9 +92,9 @@
   align-items: center;
   gap: 8px;
   padding: 0 10px;
-  border: 1px solid #dfe6f0;
+  border: 1px solid var(--bc-border);
   border-radius: 8px;
-  color: #9aa6b7;
+  color: var(--bc-text-muted);
 }
 .validade-search svg {
   width: 15px;
@@ -108,24 +108,24 @@
   flex: 1;
   border: 0;
   outline: 0;
-  color: #24334d;
+  color: var(--bc-text);
   font-size: 11px;
 }
 .validity-filter {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  color: #7d899d;
+  color: var(--bc-text-muted);
   font-size: 10px;
   font-weight: 700;
 }
 .validity-filter select {
   height: 36px;
   padding: 0 28px 0 10px;
-  border: 1px solid #dfe6f0;
+  border: 1px solid var(--bc-border);
   border-radius: 8px;
-  background: #fff;
-  color: #596a82;
+  background: var(--bc-surface);
+  color: var(--bc-text-secondary);
   font-size: 11px;
 }
 .validade-table-heading {
@@ -139,10 +139,10 @@
   font:
     600 16px Poppins,
     sans-serif;
-  color: #24334d;
+  color: var(--bc-text);
 }
 .result-count {
-  color: #2e5bd6;
+  color: var(--bc-primary);
   font-size: 10px;
   font-weight: 700;
 }
@@ -159,15 +159,15 @@
 .validade-table th {
   padding: 0 10px 10px;
   text-align: left;
-  color: #9ba6b5;
+  color: var(--bc-text-muted);
   font-size: 9px;
   font-weight: 700;
   white-space: nowrap;
 }
 .validade-table td {
   padding: 12px 10px;
-  border-top: 1px solid #f0f2f6;
-  color: #617087;
+  border-top: 1px solid var(--bc-border);
+  color: var(--bc-text-secondary);
   font-size: 10px;
   white-space: nowrap;
 }
@@ -180,28 +180,28 @@
   display: block;
 }
 .validade-table td strong {
-  color: #33435d;
+  color: var(--bc-text);
   font-size: 11px;
 }
 .validade-table td small {
   margin-top: 3px;
-  color: #9aa5b5;
+  color: var(--bc-text-muted);
   font-size: 9px;
 }
 .days {
   font-weight: 700;
 }
 .days.expired {
-  color: #c84b58;
+  color: var(--bc-danger);
 }
 .days.critical {
-  color: #d48d25;
+  color: var(--bc-warning);
 }
 .days.attention {
-  color: #b98a27;
+  color: var(--bc-warning);
 }
 .days.normal {
-  color: #2b9567;
+  color: var(--bc-success);
 }
 .validity-badge {
   display: inline-block;
@@ -211,25 +211,25 @@
   font-weight: 700;
 }
 .validity-badge.expired {
-  background: #ffe7e9;
-  color: #c84b58;
+  background: var(--bc-danger-soft);
+  color: var(--bc-danger);
 }
 .validity-badge.critical {
-  background: #fff0d9;
-  color: #b87916;
+  background: var(--bc-warning-soft);
+  color: var(--bc-warning);
 }
 .validity-badge.attention {
-  background: #fff6dc;
-  color: #a27a1e;
+  background: var(--bc-warning-soft);
+  color: var(--bc-warning);
 }
 .validity-badge.normal {
-  background: #e7f8ef;
-  color: #278b61;
+  background: var(--bc-success-soft);
+  color: var(--bc-success);
 }
 .validade-empty {
   padding: 42px 10px;
   text-align: center;
-  color: #8e9aad;
+  color: var(--bc-text-muted);
   font-size: 11px;
 }
 .validade-empty[hidden] {
@@ -270,8 +270,8 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #f7f9fc;
-  color: #52627a;
+  background: var(--bc-surface-subtle);
+  color: var(--bc-text-secondary);
   font-size: 12px;
   opacity: 1;
   visibility: visible;
@@ -287,8 +287,8 @@
 .loader-mark {
   width: 18px;
   height: 18px;
-  border: 2px solid #dce5f5;
-  border-top-color: #2e5bd6;
+  border: 2px solid var(--bc-primary-soft);
+  border-top-color: var(--bc-primary);
   border-radius: 50%;
   animation: validadeLoading 0.8s linear infinite;
 }

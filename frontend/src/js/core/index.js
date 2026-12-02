@@ -254,7 +254,7 @@ export function adicionarContadorCaracteres() {
     campo.addEventListener('input', () => {
       contador.textContent = `${campo.value.length}/${limite}`;
       if (campo.value.length > Number(limite) * 0.9) {
-        contador.style.color = '#d32f2f';
+        contador.style.color = 'var(--bc-danger)';
       } else {
         contador.style.color = '';
       }

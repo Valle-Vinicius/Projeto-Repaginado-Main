@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Dashboard operacional da Babycare" />
     <title>Dashboard | Babycare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/app.css" />
     <link rel="stylesheet" href="../../css/dashboard.css" />
   </head>
   <body data-dashboard-state="loading">
@@ -209,12 +216,12 @@
                   <svg class="line-chart" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
                     <defs>
                       <linearGradient id="entryFill" x1="0" x2="0" y1="0" y2="1">
-                        <stop offset="0%" stop-color="#4f7bea" stop-opacity=".2"></stop>
-                        <stop offset="100%" stop-color="#4f7bea" stop-opacity="0"></stop>
+                        <stop offset="0%" stop-color="var(--bc-primary)" stop-opacity=".2"></stop>
+                        <stop offset="100%" stop-color="var(--bc-primary)" stop-opacity="0"></stop>
                       </linearGradient>
                       <linearGradient id="exitFill" x1="0" x2="0" y1="0" y2="1">
-                        <stop offset="0%" stop-color="#53b8a6" stop-opacity=".18"></stop>
-                        <stop offset="100%" stop-color="#53b8a6" stop-opacity="0"></stop>
+                        <stop offset="0%" stop-color="var(--bc-success)" stop-opacity=".18"></stop>
+                        <stop offset="100%" stop-color="var(--bc-success)" stop-opacity="0"></stop>
                       </linearGradient>
                     </defs>
                     <path id="entryArea" class="chart-area-fill entry-area"></path>

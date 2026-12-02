@@ -33,8 +33,8 @@ table.responsive-table .responsive-table-label {
     gap: 10px 12px;
     min-width: 0;
     padding: 12px;
-    background: #fff;
-    border: 1px solid #e6eaf1;
+    background: var(--bc-surface);
+    border: 1px solid var(--bc-border);
     border-radius: 10px;
   }
 
@@ -51,7 +51,7 @@ table.responsive-table .responsive-table-label {
   table.responsive-table .responsive-table-label {
     display: block;
     margin-bottom: 4px;
-    color: #8490a3;
+    color: var(--bc-text-muted);
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.04em;

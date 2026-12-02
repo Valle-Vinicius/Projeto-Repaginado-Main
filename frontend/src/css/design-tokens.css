@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light;
+  --bc-primary: #315a9e;
+  --bc-primary-rgb: 49 90 158;
+  --bc-primary-hover: #254879;
+  --bc-primary-active: #1d3b65;
+  --bc-primary-soft: #eaf0f8;
+  --bc-success: #2f7a62;
+  --bc-success-rgb: 47 122 98;
+  --bc-success-hover: #24644f;
+  --bc-success-soft: #e9f4ef;
+  --bc-warning: #a95f1a;
+  --bc-warning-rgb: 169 95 26;
+  --bc-warning-hover: #884b16;
+  --bc-warning-soft: #fff3e7;
+  --bc-danger: #b54550;
+  --bc-danger-rgb: 181 69 80;
+  --bc-danger-hover: #963943;
+  --bc-danger-soft: #faecee;
+  --bc-info: #546b99;
+  --bc-info-soft: #edf1f7;
+  --bc-text: #1e293b;
+  --bc-text-secondary: #536176;
+  --bc-text-muted: #748196;
+  --bc-border: #dce3ec;
+  --bc-border-rgb: 220 227 236;
+  --bc-border-strong: #c8d2df;
+  --bc-background: #f4f6f9;
+  --bc-surface: #ffffff;
+  --bc-surface-subtle: #f8fafc;
+  --bc-skeleton-highlight: #e9eef7;
+  --bc-overlay: rgb(30 41 59 / 48%);
+  --bc-shadow-sm: 0 1px 3px rgb(22 39 66 / 6%);
+  --bc-shadow-md: 0 8px 24px rgb(22 39 66 / 8%);
+  --bc-radius-sm: 6px;
+  --bc-radius-md: 10px;
+  --bc-radius-lg: 12px;
+  --bc-font-ui: "Poppins", Arial, sans-serif;
+  --bc-font-mono: "SFMono-Regular", Consolas, monospace;
+
+  --babycare-blue: var(--bc-primary);
+  --babycare-blue-dark: var(--bc-primary-hover);
+  --babycare-ink: var(--bc-text);
+  --babycare-muted: var(--bc-text-muted);
+  --baby-navy: var(--bc-primary-active);
+  --baby-navy-deep: var(--bc-primary-active);
+  --baby-blue: var(--bc-primary);
+  --baby-blue-soft: var(--bc-primary-soft);
+  --baby-blue-light: var(--bc-primary-soft);
+  --baby-teal: var(--bc-success);
+  --baby-teal-soft: var(--bc-success-soft);
+  --baby-violet: var(--bc-info);
+  --baby-violet-soft: var(--bc-info-soft);
+  --baby-orange: var(--bc-warning);
+  --baby-orange-soft: var(--bc-warning-soft);
+  --baby-red: var(--bc-danger);
+  --baby-red-soft: var(--bc-danger-soft);
+  --ink: var(--bc-text);
+  --ink-light: var(--bc-text-secondary);
+  --muted: var(--bc-text-muted);
+  --muted-light: var(--bc-text-muted);
+  --line: var(--bc-border);
+  --surface: var(--bc-background);
+  --white: var(--bc-surface);
+  --shadow: var(--bc-shadow-sm);
+  --radius: var(--bc-radius-md);
+
+  --bc-navy: var(--baby-navy);
+  --bc-navy-deep: var(--baby-navy-deep);
+  --bc-blue: var(--bc-primary);
+  --bc-blue-soft: var(--bc-primary-soft);
+  --bc-teal: var(--bc-success);
+  --bc-teal-soft: var(--bc-success-soft);
+  --bc-violet: var(--bc-info);
+  --bc-violet-soft: var(--bc-info-soft);
+  --bc-orange: var(--bc-warning);
+  --bc-orange-soft: var(--bc-warning-soft);
+  --bc-red: var(--bc-danger);
+  --bc-red-soft: var(--bc-danger-soft);
+  --bc-ink: var(--bc-text);
+  --bc-ink-light: var(--bc-text-secondary);
+  --bc-muted: var(--bc-text-muted);
+  --bc-muted-light: var(--muted-light);
+  --bc-line: var(--bc-border);
+  --bc-white: var(--bc-surface);
+}
+
+body {
+  font-family: var(--bc-font-ui);
+}
+
+:where(button, input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--bc-primary);
+  outline-offset: 2px;
+}
+
+:where(input, select, textarea) {
+  accent-color: var(--bc-primary);
+}

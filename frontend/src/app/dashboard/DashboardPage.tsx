@@ -500,18 +500,24 @@ function MovementChart({
                 transition={{ duration: 0.65, delay: 0.08, ease: 'easeOut' }}
               />
               {data.grafico.map((point, index) => {
-                if (index !== data.grafico.length - 1) return null;
                 const max = Math.max(
                   1,
                   ...data.grafico.flatMap((item) => [item.entradas, item.saidas])
                 );
-                const x = data.grafico.length === 1 ? 500 : 1000;
+                const x =
+                  data.grafico.length === 1
+                    ? 500
+                    : (index / (data.grafico.length - 1)) * 1000;
                 const entryY = 206 - (point.entradas / max) * 176;
                 const exitY = 206 - (point.saidas / max) * 176;
                 return (
-                  <g key={point.data} className="bc-chart-last-points">
-                    <circle cx={x} cy={entryY} r="5" className="bc-chart-point-entry" />
-                    <circle cx={x} cy={exitY} r="5" className="bc-chart-point-exit" />
+                  <g key={`${point.data}-${index}`} className="bc-chart-data-point">
+                    <circle cx={x} cy={entryY} r="3.5" className="bc-chart-point-entry">
+                      <title>{`${formatDate(point.data)} · Entradas: ${formatQuantity(point.entradas)}`}</title>
+                    </circle>
+                    <circle cx={x} cy={exitY} r="3.5" className="bc-chart-point-exit">
+                      <title>{`${formatDate(point.data)} · Saídas: ${formatQuantity(point.saidas)}`}</title>
+                    </circle>
                   </g>
                 );
               })}

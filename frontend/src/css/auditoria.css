@@ -9,8 +9,8 @@
   display: grid;
   grid-template-columns: 180px 180px 240px minmax(260px, 1fr);
   gap: 14px;
-  background: #fff;
-  border: 1px solid #e7ebf3;
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-border);
   border-radius: 14px;
   padding: 16px;
   margin-bottom: 16px;
@@ -24,24 +24,24 @@
 .audit-filters label > span {
   font-size: 11px;
   font-weight: 700;
-  color: #7c8799;
+  color: var(--bc-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 .audit-filters select,
 .audit-search > div {
   height: 40px;
-  border: 1px solid #dce3ee;
+  border: 1px solid var(--bc-border);
   border-radius: 9px;
-  background: #fff;
-  color: #253149;
+  background: var(--bc-surface);
+  color: var(--bc-text);
   padding: 0 12px;
   font: inherit;
   outline: none;
 }
 .audit-filters select:focus,
 .audit-search input:focus {
-  border-color: #2e5bd6;
+  border-color: var(--bc-primary);
   box-shadow: 0 0 0 3px rgba(46, 91, 214, 0.1);
 }
 .audit-search > div {
@@ -54,7 +54,7 @@
   width: 17px;
   height: 17px;
   fill: none;
-  stroke: #8792a6;
+  stroke: var(--bc-text-muted);
   stroke-width: 1.8;
 }
 .audit-search input {
@@ -64,7 +64,7 @@
   width: 100%;
   height: 100%;
   font: inherit;
-  color: #253149;
+  color: var(--bc-text);
 }
 .audit-metrics {
   display: grid;
@@ -73,8 +73,8 @@
   margin-bottom: 16px;
 }
 .audit-metrics article {
-  background: #fff;
-  border: 1px solid #e7ebf3;
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-border);
   border-radius: 14px;
   padding: 15px 18px;
   min-height: 92px;
@@ -82,26 +82,26 @@
 .audit-metrics span,
 .audit-metrics small {
   display: block;
-  color: #778398;
+  color: var(--bc-text-muted);
   font-size: 12px;
 }
 .audit-metrics strong {
   display: block;
-  color: #1f2d46;
+  color: var(--bc-text);
   font-size: 27px;
   line-height: 1.15;
   margin: 8px 0 4px;
 }
 .audit-panel {
-  background: #fff;
-  border: 1px solid #e7ebf3;
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-border);
   border-radius: 14px;
   overflow: hidden;
   max-width: 100%;
 }
 .audit-panel .panel-header {
   padding: 17px 20px 14px;
-  border-bottom: 1px solid #edf0f5;
+  border-bottom: 1px solid var(--bc-border);
 }
 .audit-table-wrap {
   width: 100%;
@@ -117,8 +117,8 @@
   min-width: 920px;
 }
 .audit-table-wrap th {
-  background: #f8f9fc;
-  color: #7a8599;
+  background: var(--bc-surface-subtle);
+  color: var(--bc-text-muted);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -127,36 +127,36 @@
   white-space: nowrap;
 }
 .audit-table-wrap td {
-  border-top: 1px solid #edf0f5;
+  border-top: 1px solid var(--bc-border);
   padding: 13px 20px;
-  color: #33415a;
+  color: var(--bc-text);
   font-size: 13px;
   vertical-align: middle;
 }
 .audit-table-wrap tbody tr:hover {
-  background: #fbfcff;
+  background: var(--bc-surface-subtle);
 }
 .audit-table-wrap td:nth-child(1) {
   white-space: nowrap;
-  color: #6c7890;
+  color: var(--bc-text-muted);
 }
 .audit-table-wrap td:nth-child(2) {
   font-weight: 600;
-  color: #24334c;
+  color: var(--bc-text);
 }
 .audit-table-wrap td:nth-child(3) {
   font-weight: 600;
-  color: #2e5bd6;
+  color: var(--bc-primary);
 }
 .audit-table-wrap td:nth-child(4) {
-  color: #67758c;
+  color: var(--bc-text-secondary);
 }
 .audit-table-wrap td:last-child {
   max-width: 300px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #758197;
+  color: var(--bc-text-muted);
 }
 .audit-status {
   display: inline-flex;
@@ -167,23 +167,23 @@
   font-weight: 700;
 }
 .audit-status.sucesso {
-  background: #e9f8ef;
-  color: #19864b;
+  background: var(--bc-success-soft);
+  color: var(--bc-success);
 }
 .audit-status.falha {
-  background: #fff0f0;
-  color: #c53b45;
+  background: var(--bc-danger-soft);
+  color: var(--bc-danger);
 }
 .audit-empty {
   text-align: center;
-  color: #8792a6;
+  color: var(--bc-text-muted);
   padding: 40px 20px;
   margin: 0;
 }
 .audit-panel .panel-count {
   font-size: 12px;
-  color: #78859b;
-  background: #f3f5f9;
+  color: var(--bc-text-muted);
+  background: var(--bc-surface-subtle);
   border-radius: 999px;
   padding: 6px 10px;
 }

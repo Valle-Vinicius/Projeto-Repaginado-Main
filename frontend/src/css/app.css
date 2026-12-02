@@ -1,9 +1,4 @@
-:root {
-  --babycare-blue: #2f5fd7;
-  --babycare-blue-dark: #1d3b9b;
-  --babycare-ink: #17233f;
-  --babycare-muted: #7d879c;
-}
+@import "./design-tokens.css";
 
 .page-loader {
   position: fixed;
@@ -11,7 +6,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: #ffffff;
+  background: var(--bc-surface);
   opacity: 1;
   transition: opacity 420ms ease, visibility 420ms ease;
 }
@@ -27,7 +22,7 @@
   justify-items: center;
   gap: 14px;
   color: var(--babycare-ink);
-  font-family: "Poppins", Arial, sans-serif;
+  font-family: var(--bc-font-ui);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.2px;
@@ -37,7 +32,7 @@
   position: relative;
   width: 42px;
   height: 42px;
-  border: 4px solid #e4eaff;
+  border: 4px solid var(--bc-primary-soft);
   border-top-color: var(--babycare-blue);
   border-right-color: var(--babycare-blue);
   border-radius: 50%;
@@ -49,7 +44,7 @@
   inset: 8px;
   content: "";
   border: 2px solid transparent;
-  border-left-color: #83a0f0;
+  border-left-color: var(--bc-primary);
   border-radius: 50%;
   animation: babycare-loader-spin 620ms linear infinite reverse;
 }
@@ -58,7 +53,7 @@
   width: 94px;
   height: 3px;
   overflow: hidden;
-  background: #e8edfb;
+  background: var(--bc-primary-soft);
   border-radius: 999px;
 }
 
@@ -83,11 +78,11 @@
   bottom: 24px;
   max-width: min(350px, calc(100vw - 32px));
   padding: 13px 16px;
-  color: #ffffff;
+  color: var(--bc-surface);
   background: var(--babycare-ink);
   border-radius: 8px;
   box-shadow: 0 12px 30px rgba(24, 39, 88, 0.2);
-  font-family: "Poppins", Arial, sans-serif;
+  font-family: var(--bc-font-ui);
   font-size: 12px;
   opacity: 0;
   pointer-events: none;
@@ -101,15 +96,15 @@
 }
 
 .ui-toast.success {
-  background: #197c56;
+  background: var(--bc-success);
 }
 
 .ui-toast.error {
-  background: #b64150;
+  background: var(--bc-danger);
 }
 
 .ui-skeleton {
-  background: linear-gradient(90deg, #f0f2f7 25%, #fafbfc 37%, #f0f2f7 63%);
+  background: linear-gradient(90deg, var(--bc-surface-subtle) 25%, var(--bc-skeleton-highlight) 50%, var(--bc-surface-subtle) 75%);
   background-size: 400% 100%;
   animation: babycare-skeleton 1.25s ease infinite;
 }

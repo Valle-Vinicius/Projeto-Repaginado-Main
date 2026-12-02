@@ -1,10 +1,6 @@
 :root {
-  font-family:
-    Inter,
-    Segoe UI,
-    Arial,
-    sans-serif;
-  color: #273650;
+  font-family: var(--bc-font-ui);
+  color: var(--bc-text);
 }
 
 * {
@@ -17,8 +13,8 @@ body {
 }
 
 .usuarios-page .topbar {
-  background: #fff;
-  border-bottom: 1px solid #e6ebf3;
+  background: var(--bc-surface);
+  border-bottom: 1px solid var(--bc-border);
 }
 
 .usuarios-page .topbar-user-copy {
@@ -29,7 +25,7 @@ body {
 .eyebrow {
   display: block;
   margin-bottom: 6px;
-  color: #2e5bd6;
+  color: var(--bc-primary);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.09em;
@@ -37,7 +33,7 @@ body {
 
 .panel h2 {
   margin: 0;
-  color: #1e2c45;
+  color: var(--bc-text);
   font-size: 16px;
 }
 
@@ -65,9 +61,9 @@ body {
   min-width: 0;
   height: 42px;
   padding: 0 12px;
-  color: #283750;
-  background: #fff;
-  border: 1px solid #dce3ee;
+  color: var(--bc-text);
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-border);
   border-radius: 9px;
   font: inherit;
   font-size: 12px;
@@ -81,8 +77,8 @@ body {
 .toolbar select:focus,
 .modal input:focus,
 .modal select:focus {
-  border-color: #2e5bd6;
-  box-shadow: 0 0 0 3px #2e5bd61a;
+  border-color: var(--bc-primary);
+  box-shadow: 0 0 0 3px rgb(var(--bc-primary-rgb) / 10%);
 }
 
 .primary-button,
@@ -110,29 +106,29 @@ body {
 }
 
 .primary-button {
-  color: #fff;
-  background: #2e5bd6;
-  box-shadow: 0 5px 12px #2e5bd626;
+  color: var(--bc-surface);
+  background: var(--bc-primary);
+  box-shadow: 0 5px 12px rgb(var(--bc-primary-rgb) / 15%);
 }
 
 .primary-button:hover {
-  background: #244dbb;
+  background: var(--bc-primary-hover);
 }
 
 .secondary-button,
 .export-button,
 .voltar-button {
-  color: #526079;
-  background: #fff;
-  border-color: #dce3ee;
+  color: var(--bc-text-secondary);
+  background: var(--bc-surface);
+  border-color: var(--bc-border);
 }
 
 .secondary-button:hover,
 .export-button:hover,
 .voltar-button:hover {
-  color: #2e5bd6;
-  background: #f7f9ff;
-  border-color: #b9c9f4;
+  color: var(--bc-primary);
+  background: var(--bc-primary-soft);
+  border-color: var(--bc-primary);
 }
 
 .primary-button:focus-visible,
@@ -141,7 +137,7 @@ body {
 .voltar-button:focus-visible,
 .edit-button:focus-visible,
 .close-button:focus-visible {
-  outline: 3px solid #2e5bd640;
+  outline: 3px solid rgb(var(--bc-primary-rgb) / 25%);
   outline-offset: 2px;
 }
 
@@ -155,10 +151,10 @@ body {
 .panel {
   min-width: 0;
   overflow: hidden;
-  background: #fff;
-  border: 1px solid #e6ebf3;
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-border);
   border-radius: 14px;
-  box-shadow: 0 8px 24px #1e2c4508;
+  box-shadow: 0 8px 24px rgb(30 41 59 / 3%);
 }
 
 .panel-title {
@@ -167,14 +163,14 @@ body {
   justify-content: space-between;
   gap: 16px;
   padding: 18px 20px;
-  border-bottom: 1px solid #edf0f5;
+  border-bottom: 1px solid var(--bc-border);
 }
 
 .counter {
   flex: 0 0 auto;
   padding: 6px 10px;
-  color: #76849a;
-  background: #f2f5fa;
+  color: var(--bc-text-secondary);
+  background: var(--bc-background);
   border-radius: 99px;
   font-size: 11px;
   font-weight: 700;
@@ -193,8 +189,8 @@ body {
 
 .table-wrap th {
   padding: 12px 20px;
-  color: #7a869a;
-  background: #f8f9fc;
+  color: var(--bc-text-secondary);
+  background: var(--bc-surface-subtle);
   font-size: 10px;
   text-align: left;
   text-transform: uppercase;
@@ -204,13 +200,13 @@ body {
 
 .table-wrap td {
   padding: 13px 20px;
-  color: #556279;
-  border-top: 1px solid #edf0f5;
+  color: var(--bc-text-secondary);
+  border-top: 1px solid var(--bc-border);
   font-size: 12px;
 }
 
 .table-wrap td strong {
-  color: #263650;
+  color: var(--bc-text);
 }
 
 .email-cell {
@@ -221,7 +217,7 @@ body {
   width: 28px;
   height: 28px;
   margin-left: 8px;
-  color: #526079;
+  color: var(--bc-text-secondary);
   border: 0;
   border-radius: 7px;
   background: transparent;
@@ -229,8 +225,8 @@ body {
 }
 
 .copy-button:hover {
-  color: #2e5bd6;
-  background: #f2f5ff;
+  color: var(--bc-primary);
+  background: var(--bc-primary-soft);
 }
 
 .status {
@@ -242,29 +238,29 @@ body {
 }
 
 .status.active {
-  color: #16874c;
-  background: #e7f8ef;
+  color: var(--bc-success);
+  background: var(--bc-success-soft);
 }
 
 .status.inactive {
-  color: #7d8798;
-  background: #f1f3f6;
+  color: var(--bc-text-muted);
+  background: var(--bc-surface-subtle);
 }
 
 .edit-button {
   min-height: 30px;
   padding: 0 10px;
-  color: #2e5bd6;
-  background: #eef3ff;
+  color: var(--bc-primary);
+  background: var(--bc-primary-soft);
 }
 
 .edit-button:hover {
-  background: #dfe8ff;
+  background: var(--bc-primary-soft);
 }
 
 .empty {
   padding: 34px !important;
-  color: #8995a8 !important;
+  color: var(--bc-text-muted) !important;
   text-align: center !important;
 }
 
@@ -275,7 +271,7 @@ body {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: #14213b66;
+  background: var(--bc-overlay);
 }
 
 .modal[hidden] {
@@ -287,9 +283,9 @@ body {
   max-height: min(90vh, 780px);
   overflow-y: auto;
   padding: 22px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 20px 60px #17233b33;
+  background: var(--bc-surface);
+  border-radius: var(--bc-radius-md);
+  box-shadow: var(--bc-shadow-md);
 }
 
 .modal-header {
@@ -302,14 +298,14 @@ body {
 
 .modal-header h2 {
   margin: 0;
-  color: #263650;
+  color: var(--bc-text);
   font-size: 20px;
 }
 
 .close-button {
   border: 0;
   background: transparent;
-  color: #8a95a8;
+  color: var(--bc-text-muted);
   font-size: 28px;
   cursor: pointer;
   line-height: 1;
@@ -325,13 +321,13 @@ body {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: #657289;
+  color: var(--bc-text-muted);
   font-size: 11px;
   font-weight: 700;
 }
 
 .modal label small {
-  color: #919bad;
+  color: var(--bc-text-muted);
   font-weight: 400;
 }
 
@@ -356,8 +352,8 @@ body {
   margin: 0;
   padding: 10px;
   border-radius: 8px;
-  background: #fff0f0;
-  color: #bd3e48;
+  background: var(--bc-danger-soft);
+  color: var(--bc-danger);
   font-size: 12px;
 }
 
