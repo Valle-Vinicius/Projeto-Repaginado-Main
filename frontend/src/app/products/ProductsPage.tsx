@@ -345,11 +345,10 @@ function ProductRow({
   onDeactivate: () => void;
   onToggleMenu: () => void;
 }) {
-  const stockCritical = product.status !== 'NORMAL';
-  const stockPercent =
-    product.estoqueMinimo > 0
-      ? Math.min(100, (product.estoque / product.estoqueMinimo) * 100)
-      : 100;
+  const stockPercent = Math.min(
+    100,
+    (product.estoque / Math.max(product.estoqueMinimo, 1)) * 100
+  );
 
   return (
     <motion.tr
@@ -378,21 +377,25 @@ function ProductRow({
               aria-label={`Copiar SKU ${product.sku}`}
               onClick={() => onCopy(product.sku)}
             >
-              ⧉
+              <Icon name="copy" size={14} />
             </button>
           )}
         </span>
       </td>
       <td><span className="bc-product-category">{product.categoria}</span></td>
       <td>
-        <div className={`bc-stock-readout${stockCritical ? ' is-critical' : ''}`}>
+        <div className={`bc-stock-readout is-${product.status.toLowerCase()}`}>
           <span className="bc-stock-quantity tabular-nums">
             {formatNumber(product.estoque)} <small>{product.unidade}</small>
           </span>
           <span className="bc-stock-minimum tabular-nums">
             mín. {formatNumber(product.estoqueMinimo)}
           </span>
-          <span className="bc-stock-track" aria-hidden="true">
+          <span
+            className="bc-stock-track"
+            role="img"
+            aria-label={`${Math.round(stockPercent)}% do estoque mínimo`}
+          >
             <span style={{ width: `${stockPercent}%` }} />
           </span>
         </div>
@@ -402,11 +405,9 @@ function ProductRow({
           <i aria-hidden="true" />
           {product.statusProduto === 'ATIVO' ? 'Ativo' : 'Inativo'}
         </span>
-        {product.statusProduto === 'ATIVO' && product.status !== 'NORMAL' && (
-          <small className={`bc-stock-status is-${product.status.toLowerCase()}`}>
-            {stockLabel(product.status)}
-          </small>
-        )}
+        <small className={`bc-stock-status is-${product.status.toLowerCase()}`}>
+          {stockLabel(product.status)}
+        </small>
       </td>
       <td className="bc-product-updated">{formatDate(product.atualizadoEm)}</td>
       <td>
@@ -1155,9 +1156,17 @@ function ProductsPage() {
 
         <div className="bc-content bc-products-content">
           <section className="bc-products-heading">
-            <div>
-              <h2>Produtos <span>{formatNumber(metrics.total)} no catálogo</span></h2>
-              <p>Consulte o catálogo e acompanhe os níveis de estoque em um só lugar.</p>
+            <div className="bc-products-heading-copy">
+              <span className="bc-products-heading-icon" aria-hidden="true">
+                <ModuleIcon name="package" size={22} />
+              </span>
+              <div>
+                <div className="bc-products-title-line">
+                  <h2>Produtos</h2>
+                  <span className="bc-products-count">{formatNumber(metrics.total)} no catálogo</span>
+                </div>
+                <p>Consulte o catálogo e acompanhe os níveis de estoque em um só lugar.</p>
+              </div>
             </div>
             <div className="bc-products-header-actions">
               <button className="bc-button-secondary" type="button" onClick={handleExport}>
@@ -1176,9 +1185,14 @@ function ProductsPage() {
               aria-pressed={filters.status === 'TODOS' && !filters.stock}
               onClick={() => selectMetric('total')}
             >
-              <span className="bc-product-metric-top"><i /> Catálogo completo</span>
-              <strong className="tabular-nums">{formatNumber(metrics.total)}</strong>
-              <span className="bc-product-metric-caption">produtos cadastrados</span>
+              <span className="bc-product-metric-icon" aria-hidden="true">
+                <ModuleIcon name="package" />
+              </span>
+              <span className="bc-product-metric-copy">
+                <span className="bc-product-metric-top">Catálogo completo</span>
+                <strong className="tabular-nums">{formatNumber(metrics.total)}</strong>
+                <span className="bc-product-metric-caption">produtos cadastrados</span>
+              </span>
             </button>
             <button
               className={`bc-product-metric is-active${filters.status === 'ATIVO' && !filters.stock ? ' is-selected' : ''}`}
@@ -1186,9 +1200,14 @@ function ProductsPage() {
               aria-pressed={filters.status === 'ATIVO' && !filters.stock}
               onClick={() => selectMetric('active')}
             >
-              <span className="bc-product-metric-top"><i /> Em operação</span>
-              <strong className="tabular-nums">{formatNumber(metrics.active)}</strong>
-              <span className="bc-product-metric-caption">ativos</span>
+              <span className="bc-product-metric-icon" aria-hidden="true">
+                <ModuleIcon name="package-check" />
+              </span>
+              <span className="bc-product-metric-copy">
+                <span className="bc-product-metric-top">Em operação</span>
+                <strong className="tabular-nums">{formatNumber(metrics.active)}</strong>
+                <span className="bc-product-metric-caption">ativos</span>
+              </span>
             </button>
             <button
               className={`bc-product-metric is-low${filters.stock === 'BAIXO' ? ' is-selected' : ''}`}
@@ -1196,9 +1215,14 @@ function ProductsPage() {
               aria-pressed={filters.stock === 'BAIXO'}
               onClick={() => selectMetric('low')}
             >
-              <span className="bc-product-metric-top"><i /> Atenção</span>
-              <strong className="tabular-nums">{formatNumber(metrics.low)}</strong>
-              <span className="bc-product-metric-caption">estoque baixo</span>
+              <span className="bc-product-metric-icon" aria-hidden="true">
+                <ModuleIcon name="alert-triangle" />
+              </span>
+              <span className="bc-product-metric-copy">
+                <span className="bc-product-metric-top">Atenção</span>
+                <strong className="tabular-nums">{formatNumber(metrics.low)}</strong>
+                <span className="bc-product-metric-caption">estoque baixo</span>
+              </span>
             </button>
             <button
               className={`bc-product-metric is-empty${filters.stock === 'SEM_ESTOQUE' ? ' is-selected' : ''}`}
@@ -1206,17 +1230,27 @@ function ProductsPage() {
               aria-pressed={filters.stock === 'SEM_ESTOQUE'}
               onClick={() => selectMetric('empty')}
             >
-              <span className="bc-product-metric-top"><i /> Crítico</span>
-              <strong className="tabular-nums">{formatNumber(metrics.empty)}</strong>
-              <span className="bc-product-metric-caption">sem estoque</span>
+              <span className="bc-product-metric-icon" aria-hidden="true">
+                <ModuleIcon name="package-x" />
+              </span>
+              <span className="bc-product-metric-copy">
+                <span className="bc-product-metric-top">Crítico</span>
+                <strong className="tabular-nums">{formatNumber(metrics.empty)}</strong>
+                <span className="bc-product-metric-caption">sem estoque</span>
+              </span>
             </button>
           </section>
 
           <section className="bc-product-table-panel" aria-labelledby="catalog-table-heading">
             <header className="bc-product-table-header">
               <div className="bc-product-table-title">
-                <p className="bc-kicker"><span>01</span> Inventário de produtos</p>
-                <h2 id="catalog-table-heading">Catálogo</h2>
+                <span className="bc-product-table-mark" aria-hidden="true">
+                  <ModuleIcon name="package" />
+                </span>
+                <div>
+                  <p className="bc-kicker"><span>01</span> Inventário de produtos</p>
+                  <h2 id="catalog-table-heading">Catálogo</h2>
+                </div>
               </div>
               <span className="bc-product-result-count" aria-live="polite">
                 {formatNumber(visibleProducts.length)} {visibleProducts.length === 1 ? 'produto' : 'produtos'}

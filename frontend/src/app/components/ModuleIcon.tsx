@@ -5,6 +5,8 @@ export type ModuleIconName =
   | 'package'
   | 'warehouse'
   | 'package-check'
+  | 'package-x'
+  | 'alert-triangle'
   | 'truck'
   | 'calendar-clock'
   | 'chart'
@@ -38,6 +40,18 @@ const ICONS: Record<ModuleIconName, ReactNode> = {
     <>
       <path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z" />
       <path d="m3.7 7.7 8.3 4.5 8.3-4.5M12 12.2V21m-3.1-9.9 2.2 1.2m3.3 2.2 1.4 1.4 3-3" />
+    </>
+  ),
+  'package-x': (
+    <>
+      <path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z" />
+      <path d="m3.7 7.7 8.3 4.5 8.3-4.5M12 12.2V21m-1-8 3 3m0-3-3 3" />
+    </>
+  ),
+  'alert-triangle': (
+    <>
+      <path d="M10.3 4.3 2.8 17.2A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.8L13.7 4.3a2 2 0 0 0-3.4 0Z" />
+      <path d="M12 9v4m0 3h.01" />
     </>
   ),
   truck: (
