@@ -157,11 +157,11 @@ body[data-dashboard-state="error"] .page-loader {
   width: 254px;
   height: 100vh;
   flex-direction: column;
-  padding: 24px 16px 20px;
+  padding: 18px 13px 15px;
   color: var(--ink-light);
-  background: var(--white);
+  background: var(--bc-surface);
   border-right: 1px solid var(--line);
-  box-shadow: 8px 0 28px rgba(33, 59, 111, 0.035);
+  box-shadow: 8px 0 24px rgb(36 53 67 / 3%);
   overflow: hidden;
 }
 
@@ -169,24 +169,36 @@ body[data-dashboard-state="error"] .page-loader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 46px;
-  margin: 0 8px 24px;
+  min-height: 82px;
+  padding: 9px;
+  margin: 0 0 17px;
+  background: var(--bc-brand-mist);
+  border: 1px solid rgb(var(--bc-primary-rgb) / 8%);
+  border-radius: var(--bc-radius-md);
   flex: 0 0 auto;
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  max-width: 156px;
+  display: grid;
+  justify-items: start;
+  max-width: 100%;
 }
 
 .brand img {
   display: block;
-  width: 150px;
-  height: 46px;
+  width: 153px;
+  height: 43px;
   object-fit: contain;
   object-position: left center;
   filter: none;
+}
+
+.brand-caption {
+  margin: -2px 0 0 3px;
+  color: var(--bc-primary);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
 }
 
 .icon-button {
@@ -215,12 +227,12 @@ body[data-dashboard-state="error"] .page-loader {
 
 .sidebar-search {
   height: 40px;
-  margin: 0 8px 24px;
+  margin: 0 3px 21px;
   padding: 0 11px;
   color: var(--muted);
   background: var(--bc-surface-subtle);
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: var(--bc-radius-sm);
   flex: 0 0 auto;
 }
 
@@ -257,21 +269,36 @@ body[data-dashboard-state="error"] .page-loader {
 }
 
 .nav-heading {
-  margin: 0 11px 10px;
-  color: var(--bc-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 11px 9px;
+  color: var(--bc-text-secondary);
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   flex: 0 0 auto;
 }
 
+.nav-heading::before {
+  width: 7px;
+  height: 7px;
+  content: "";
+  background: var(--bc-brand-leaf);
+  border-radius: 50%;
+}
+
 .nav-heading-secondary {
-  margin: 16px 11px 10px;
-  color: var(--bc-text-muted);
+  margin: 16px 11px 9px;
+  color: var(--bc-text-secondary);
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   flex: 0 0 auto;
+}
+
+.nav-heading-secondary::before {
+  background: var(--bc-primary);
 }
 
 .main-nav {
@@ -294,11 +321,11 @@ body[data-dashboard-state="error"] .page-loader {
   display: flex;
   align-items: center;
   min-height: 42px;
-  gap: 12px;
-  padding: 0 12px;
+  gap: 10px;
+  padding: 0 9px;
   color: var(--bc-text-secondary);
   background: transparent;
-  border-radius: 9px;
+  border-radius: var(--bc-radius-sm);
   cursor: pointer;
   font-size: 12px;
   font-weight: 500;
@@ -309,28 +336,33 @@ body[data-dashboard-state="error"] .page-loader {
 .nav-link:hover,
 .nav-link.active {
   color: var(--ink);
-  background: var(--bc-primary-soft);
+  background: var(--bc-brand-mist);
 }
 
 .nav-link.active::after {
   position: absolute;
-  top: 8px;
+  top: 9px;
   right: 0;
-  bottom: 8px;
-  width: 3px;
+  bottom: 9px;
+  width: 2px;
   content: "";
-  background: var(--baby-teal);
-  border-radius: 4px 0 0 4px;
+  background: var(--bc-primary);
+  border-radius: 2px 0 0 2px;
 }
 
 .nav-link svg {
+  display: block;
   width: 18px;
   height: 18px;
-  color: var(--bc-text-muted);
+  flex: 0 0 auto;
+  color: var(--bc-info);
+  stroke-width: 1.8;
+  transition: color 150ms ease, transform 150ms ease;
 }
 
 .nav-link.active svg {
-  color: var(--baby-blue);
+  color: var(--bc-primary);
+  transform: scale(1.04);
 }
 
 .nav-link-button {
@@ -378,10 +410,12 @@ body[data-dashboard-state="error"] .page-loader {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 64px;
+  min-height: 66px;
   margin-top: auto;
-  padding: 16px 8px 0;
-  border-top: 1px solid var(--line);
+  padding: 9px;
+  background: var(--bc-brand-sage);
+  border: 1px solid rgb(var(--bc-success-rgb) / 10%);
+  border-radius: var(--bc-radius-md);
   flex: 0 0 auto;
 }
 
@@ -393,7 +427,8 @@ body[data-dashboard-state="error"] .page-loader {
   place-items: center;
   color: var(--bc-surface);
   background: var(--bc-primary);
-  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 80%);
+  border-radius: 11px;
   font-size: 11px;
   font-weight: 800;
 }

@@ -25,38 +25,46 @@ export function montarSidebar() {
     [
       'dashboard.html',
       'Dashboard',
-      '<rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><rect x="14" y="14" width="6" height="6" rx="1"></rect>',
+      '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="4.5" rx="1.5"></rect><rect x="13.5" y="10.5" width="7" height="10" rx="1.5"></rect><rect x="3.5" y="12.5" width="7" height="8" rx="1.5"></rect>',
     ],
     [
       'produtos.html',
       'Produtos',
-      '<path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"></path><path d="M4 7.5 12 12l8-4.5M12 12v9"></path>',
+      '<path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z"></path><path d="m3.7 7.7 8.3 4.5 8.3-4.5M12 12.2V21m-4.2-15 8.4 4.5"></path>',
     ],
     [
       'estoque.html',
       'Estoque',
-      '<path d="M4 7h16M4 12h16M4 17h10"></path><circle cx="18" cy="17" r="2"></circle>',
+      '<path d="m3 10 9-6 9 6v10H3V10Z"></path><path d="M7 20v-6h10v6M7 10h.01M12 10h.01M17 10h.01"></path>',
       false,
       'estoque',
     ],
     [
       'recebimentos.html',
       'Recebimentos',
-      '<path d="M6 4v14M6 18l-3-3m3 3 3-3M18 20V6m0 0-3 3m3-3 3 3"></path>',
+      '<path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z"></path><path d="m3.7 7.7 8.3 4.5 8.3-4.5M12 12.2V21m-3.1-9.9 2.2 1.2m3.3 2.2 1.4 1.4 3-3"></path>',
     ],
-    ['expedicoes.html', 'Expedições', '<path d="M4 12h13M13 6l6 6-6 6"></path>'],
+    [
+      'expedicoes.html',
+      'Expedições',
+      '<path d="M3 6h11v11H3zM14 10h4l3 3v4h-7"></path><circle cx="7.5" cy="18" r="2"></circle><circle cx="17.5" cy="18" r="2"></circle>',
+    ],
     [
       'validade.html',
       'Validade',
-      '<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path>',
+      '<rect x="3" y="5" width="13" height="15" rx="2"></rect><path d="M7 3v4m5-4v4M3 10h13m2 2v3l2 1"></path><circle cx="18" cy="15" r="4"></circle>',
       false,
       'validade',
     ],
-    ['relatorios.html', 'Relatórios', '<path d="M5 19V9M12 19V5M19 19v-7"></path>'],
+    [
+      'relatorios.html',
+      'Relatórios',
+      '<path d="M4 19V5m0 14h17"></path><path d="m7 15 4-4 3 2 6-7m-4 0h4v4"></path>',
+    ],
     [
       'auditoria.html',
       'Auditoria',
-      '<circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l2.5 2.5"></path>',
+      '<rect x="5" y="5" width="14" height="16" rx="2"></rect><path d="M9 5V3h6v4H9zm-1 8 2.2 2.2L15.5 10"></path>',
     ],
     [
       'usuarios.html',
@@ -82,6 +90,7 @@ export function montarSidebar() {
     <div class="sidebar-top">
       <a class="brand" href="./dashboard.html" aria-label="Babycare - Dashboard">
         <img src="${logoUrl}" alt="Babycare">
+        <span class="brand-caption">GESTÃO COM CUIDADO</span>
       </a>
       <button id="closeSidebarButton" class="icon-button sidebar-close" type="button" aria-label="Fechar menu">×</button>
     </div>
@@ -90,7 +99,7 @@ export function montarSidebar() {
       <input id="sidebarSearch" type="search" placeholder="Pesquisar..." autocomplete="off">
       <span class="shortcut">Ctrl K</span>
     </label>
-    <p class="nav-heading">MENU PRINCIPAL</p>
+    <p class="nav-heading">OPERAÇÃO</p>
     <nav class="main-nav" aria-label="Navegação principal">
       ${links
         .map(([href, label, icon, somenteGestao, tipoBadge]) => {
@@ -107,8 +116,8 @@ export function montarSidebar() {
     </nav>
     <p class="nav-heading nav-heading-secondary">SISTEMA</p>
     <nav class="secondary-nav">
-      <a class="nav-link" href="./configuracoes.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"></path><circle cx="12" cy="12" r="3.5"></circle></svg><span>Configurações</span></a>
-      <button class="nav-link nav-link-button" type="button" data-coming-soon="Ajuda e suporte"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.8c-1.1 .8-1.6 1.2-1.6 2.5M12 16.5h.01"></path></svg><span>Ajuda e suporte</span></button>
+      <a class="nav-link" href="./configuracoes.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M3 12h2m14 0h2m-15.4-6.4 1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10L6.6 20"></path><circle cx="12" cy="12" r="4"></circle></svg><span>Configurações</span></a>
+      <button class="nav-link nav-link-button" type="button" data-coming-soon="Ajuda e suporte"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"></path></svg><span>Ajuda e suporte</span></button>
     </nav>
     <div class="sidebar-user">
       <div id="sidebarAvatar" class="avatar" aria-hidden="true">${esc(iniciais)}</div>

@@ -12,6 +12,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import logo from '../../assets/images/babycare-logo.png';
 import { API_URL } from '../api';
 import { carregarDashboard } from './api';
+import ModuleIcon, { type ModuleIconName } from '../components/ModuleIcon';
 import type {
   AtividadeDashboard,
   DadosDashboard,
@@ -31,12 +32,18 @@ interface UsuarioDashboard {
 interface NavegacaoItem {
   href: string;
   label: string;
-  code: string;
+  icon: ModuleIconName;
   managerOnly?: boolean;
   badge?: 'estoque' | 'validade';
 }
 
-type IconName = 'search' | 'refresh' | 'arrow' | 'logout' | 'menu' | 'close';
+type IconName =
+  | 'search'
+  | 'refresh'
+  | 'arrow'
+  | 'logout'
+  | 'menu'
+  | 'close';
 
 const PERIOD_OPTIONS: { value: PeriodoDashboard; label: string; caption: string }[] = [
   { value: 'hoje', label: 'Hoje', caption: 'hoje' },
@@ -46,15 +53,15 @@ const PERIOD_OPTIONS: { value: PeriodoDashboard; label: string; caption: string 
 ];
 
 const NAV_ITEMS: NavegacaoItem[] = [
-  { href: '/dashboard', label: 'Dashboard', code: '01' },
-  { href: '/produtos', label: 'Produtos', code: '02' },
-  { href: '/estoque', label: 'Estoque', code: '03', badge: 'estoque' },
-  { href: '/recebimentos', label: 'Recebimentos', code: '04' },
-  { href: '/expedicoes', label: 'Expedições', code: '05' },
-  { href: '/validade', label: 'Validade', code: '06', badge: 'validade' },
-  { href: '/relatorios', label: 'Relatórios', code: '07' },
-  { href: '/auditoria', label: 'Auditoria', code: '08' },
-  { href: '/usuarios', label: 'Usuários', code: '09', managerOnly: true },
+  { href: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
+  { href: '/produtos', label: 'Produtos', icon: 'package' },
+  { href: '/estoque', label: 'Estoque', icon: 'warehouse', badge: 'estoque' },
+  { href: '/recebimentos', label: 'Recebimentos', icon: 'package-check' },
+  { href: '/expedicoes', label: 'Expedições', icon: 'truck' },
+  { href: '/validade', label: 'Validade', icon: 'calendar-clock', badge: 'validade' },
+  { href: '/relatorios', label: 'Relatórios', icon: 'chart' },
+  { href: '/auditoria', label: 'Auditoria', icon: 'clipboard-check' },
+  { href: '/usuarios', label: 'Usuários', icon: 'users', managerOnly: true },
 ];
 
 const PERIOD_LABELS: Record<PeriodoDashboard, string> = {
@@ -247,6 +254,7 @@ function Sidebar({
         <div className="bc-sidebar-brand">
           <Link to="/dashboard" aria-label="Babycare — Dashboard" onClick={onClose}>
             <img src={logo} alt="Babycare" />
+            <span className="bc-brand-caption">GESTÃO COM CUIDADO</span>
           </Link>
           <button className="bc-icon-button bc-sidebar-close" type="button" onClick={onClose}>
             <Icon name="close" />
@@ -266,7 +274,7 @@ function Sidebar({
           <span className="bc-shortcut">⌘ K</span>
         </label>
 
-        <p className="bc-nav-caption"><span>01</span> Operação</p>
+        <p className="bc-nav-caption"><span className="bc-nav-caption-mark" /> Operação</p>
         <nav className="bc-nav" aria-label="Menu principal">
           {filteredItems.map((item) => {
             const active = location.pathname.replace(/\/+$/u, '') === item.href;
@@ -284,7 +292,7 @@ function Sidebar({
                 onClick={onClose}
                 aria-current={active ? 'page' : undefined}
               >
-                <span className="bc-nav-code">{item.code}</span>
+                <span className="bc-nav-icon"><ModuleIcon name={item.icon} /></span>
                 <span className="bc-nav-label">{item.label}</span>
                 {badgeCount > 0 && (
                   <span className={`bc-nav-badge bc-nav-badge-${item.badge}`}>
@@ -296,14 +304,14 @@ function Sidebar({
           })}
         </nav>
 
-        <p className="bc-nav-caption bc-nav-caption-system"><span>02</span> Sistema</p>
+        <p className="bc-nav-caption bc-nav-caption-system"><span className="bc-nav-caption-mark" /> Sistema</p>
         <nav className="bc-nav bc-nav-system" aria-label="Sistema">
           <Link className="bc-nav-link" to="/configuracoes" onClick={onClose}>
-            <span className="bc-nav-code">10</span>
+            <span className="bc-nav-icon"><ModuleIcon name="settings" /></span>
             <span className="bc-nav-label">Configurações</span>
           </Link>
           <button className="bc-nav-link bc-nav-help" type="button" onClick={onHelp}>
-            <span className="bc-nav-code">11</span>
+            <span className="bc-nav-icon"><ModuleIcon name="life-buoy" /></span>
             <span className="bc-nav-label">Ajuda e suporte</span>
           </button>
         </nav>
@@ -1135,22 +1143,12 @@ function DashboardPage() {
             <>
               <section className="bc-metrics" aria-label="Indicadores principais">
                 <MetricBlock
-                  className="bc-metric-products"
-                  title="01 / Catálogo"
-                  number={formatNumber(data.resumo.totalProdutos)}
-                  note="produtos ativos"
-                  reduceMotion={reduceMotion}
-                  delay={0}
-                >
-                  <Link to="/produtos" className="bc-inline-link">Ver catálogo <Icon name="arrow" /></Link>
-                </MetricBlock>
-                <MetricBlock
                   className="bc-metric-stock"
-                  title="02 / Posição atual"
+                  title="Posição atual do estoque"
                   number={formatQuantity(data.resumo.estoqueTotal)}
                   note="unidades registradas"
                   reduceMotion={reduceMotion}
-                  delay={0.04}
+                  delay={0}
                 >
                   <div className="bc-stock-flow-note">
                     <span><i className="bc-legend-entry" /> +{formatQuantity(data.resumo.entradasPeriodo)}</span>
@@ -1160,8 +1158,18 @@ function DashboardPage() {
                   <Link to="/estoque" className="bc-inline-link">Ver movimentações <Icon name="arrow" /></Link>
                 </MetricBlock>
                 <MetricBlock
+                  className="bc-metric-products"
+                  title="Catálogo"
+                  number={formatNumber(data.resumo.totalProdutos)}
+                  note="produtos ativos"
+                  reduceMotion={reduceMotion}
+                  delay={0.04}
+                >
+                  <Link to="/produtos" className="bc-inline-link">Ver catálogo <Icon name="arrow" /></Link>
+                </MetricBlock>
+                <MetricBlock
                   className="bc-metric-low"
-                  title="03 / Atenção"
+                  title="Atenção"
                   number={formatNumber(data.resumo.estoqueBaixo)}
                   note="produtos abaixo do mínimo"
                   reduceMotion={reduceMotion}
@@ -1171,7 +1179,7 @@ function DashboardPage() {
                 </MetricBlock>
                 <MetricBlock
                   className="bc-metric-movements"
-                  title="04 / Atividade"
+                  title="Atividade"
                   number={formatNumber(data.resumo.movimentacoesPeriodo)}
                   note={`movimentações ${PERIOD_LABELS[period]}`}
                   reduceMotion={reduceMotion}

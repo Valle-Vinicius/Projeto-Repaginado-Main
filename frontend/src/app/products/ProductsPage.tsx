@@ -10,6 +10,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
 import { API_URL } from '../api';
+import ModuleIcon, { type ModuleIconName } from '../components/ModuleIcon';
 import logo from '../../assets/images/babycare-logo.png';
 import {
   ajustarEstoque,
@@ -26,20 +27,26 @@ import type {
   StatusEstoque,
   StatusProduto,
 } from './types';
+import '../dashboard/dashboard.css';
 import './products.css';
 
 const PAGE_SIZE = 10;
 const STOCK_STATES: StatusEstoque[] = ['NORMAL', 'BAIXO', 'SEM_ESTOQUE'];
-const NAV_ITEMS = [
-  { href: '/dashboard', label: 'Dashboard', code: '01' },
-  { href: '/produtos', label: 'Produtos', code: '02' },
-  { href: '/estoque', label: 'Estoque', code: '03' },
-  { href: '/recebimentos', label: 'Recebimentos', code: '04' },
-  { href: '/expedicoes', label: 'Expedições', code: '05' },
-  { href: '/validade', label: 'Validade', code: '06' },
-  { href: '/relatorios', label: 'Relatórios', code: '07' },
-  { href: '/auditoria', label: 'Auditoria', code: '08' },
-  { href: '/usuarios', label: 'Usuários', code: '09', managerOnly: true },
+const NAV_ITEMS: {
+  href: string;
+  label: string;
+  icon: ModuleIconName;
+  managerOnly?: boolean;
+}[] = [
+  { href: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
+  { href: '/produtos', label: 'Produtos', icon: 'package' },
+  { href: '/estoque', label: 'Estoque', icon: 'warehouse' },
+  { href: '/recebimentos', label: 'Recebimentos', icon: 'package-check' },
+  { href: '/expedicoes', label: 'Expedições', icon: 'truck' },
+  { href: '/validade', label: 'Validade', icon: 'calendar-clock' },
+  { href: '/relatorios', label: 'Relatórios', icon: 'chart' },
+  { href: '/auditoria', label: 'Auditoria', icon: 'clipboard-check' },
+  { href: '/usuarios', label: 'Usuários', icon: 'users', managerOnly: true },
 ];
 
 interface UsuarioPagina {
@@ -152,7 +159,21 @@ function Icon({
   name,
   size = 17,
 }: {
-  name: 'search' | 'plus' | 'download' | 'box' | 'edit' | 'stock' | 'more' | 'copy' | 'ban' | 'close' | 'left' | 'right' | 'menu' | 'logout';
+  name:
+    | 'search'
+    | 'plus'
+    | 'download'
+    | 'box'
+    | 'edit'
+    | 'stock'
+    | 'more'
+    | 'copy'
+    | 'ban'
+    | 'close'
+    | 'left'
+    | 'right'
+    | 'menu'
+    | 'logout';
   size?: number;
 }) {
   const paths: Record<typeof name, ReactNode> = {
@@ -232,6 +253,7 @@ function Sidebar({
         <div className="bc-sidebar-brand">
           <Link to="/dashboard" aria-label="Babycare — Dashboard" onClick={onClose}>
             <img src={logo} alt="Babycare" />
+            <span className="bc-brand-caption">GESTÃO COM CUIDADO</span>
           </Link>
           <button className="bc-icon-button bc-sidebar-close" type="button" onClick={onClose}>
             <Icon name="close" />
@@ -249,7 +271,7 @@ function Sidebar({
           />
           <span className="bc-shortcut">⌘ K</span>
         </label>
-        <p className="bc-nav-caption"><span>01</span> Operação</p>
+        <p className="bc-nav-caption"><span className="bc-nav-caption-mark" /> Operação</p>
         <nav className="bc-nav" aria-label="Menu principal">
           {filteredItems.map((item) => {
             const active = item.href === '/produtos';
@@ -261,20 +283,20 @@ function Sidebar({
                 onClick={onClose}
                 aria-current={active ? 'page' : undefined}
               >
-                <span className="bc-nav-code">{item.code}</span>
+                <span className="bc-nav-icon"><ModuleIcon name={item.icon} /></span>
                 <span className="bc-nav-label">{item.label}</span>
               </Link>
             );
           })}
         </nav>
-        <p className="bc-nav-caption bc-nav-caption-system"><span>02</span> Sistema</p>
+        <p className="bc-nav-caption bc-nav-caption-system"><span className="bc-nav-caption-mark" /> Sistema</p>
         <nav className="bc-nav bc-nav-system" aria-label="Sistema">
           <Link className="bc-nav-link" to="/configuracoes" onClick={onClose}>
-            <span className="bc-nav-code">10</span>
+            <span className="bc-nav-icon"><ModuleIcon name="settings" /></span>
             <span className="bc-nav-label">Configurações</span>
           </Link>
           <button className="bc-nav-link bc-nav-help" type="button" onClick={onHelp}>
-            <span className="bc-nav-code">11</span>
+            <span className="bc-nav-icon"><ModuleIcon name="life-buoy" /></span>
             <span className="bc-nav-label">Ajuda e suporte</span>
           </button>
         </nav>
