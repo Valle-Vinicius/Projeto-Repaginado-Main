@@ -1,6 +1,6 @@
 # Frontend
 
-The React migration is incremental. Login and dashboard use React 19 + TypeScript, React Router, Tailwind CSS 4, and Framer Motion. The dashboard reads live data from `/api/dashboard`; the other inventory pages remain on the Vite multi-page HTML/JavaScript setup for now. Vite builds both versions so the legacy routes keep working during migration.
+The React migration is incremental. Login, dashboard, and products use React 19 + TypeScript, React Router, Tailwind CSS 4, and Framer Motion. The dashboard and products pages read live data from `/api/dashboard` and `/api/produtos`; the other inventory pages remain on the Vite multi-page HTML/JavaScript setup for now. Vite builds both versions so the legacy routes keep working during migration.
 
 Run the frontend with `npm run dev:frontend`. Validate TypeScript with `npm run typecheck` and create the production build with `npm run build`.
 

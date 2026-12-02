@@ -62,6 +62,7 @@ async function listarProdutos(req, res) {
       busca: req.query.busca,
       categoriaId: req.query.categoriaId,
       statusEstoque: req.query.statusEstoque,
+      statusProduto: req.query.statusProduto,
       pagina: req.query.pagina,
       limite: req.query.limite,
     });

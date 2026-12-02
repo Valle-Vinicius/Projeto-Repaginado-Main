@@ -4,6 +4,7 @@ const { validarProdutoPayload } = require('../validators/produtoValidator');
 const PERFIS_PRODUTO = Object.freeze(['OPERADOR_ESTOQUE', 'GERENTE', 'ADMINISTRADOR']);
 
 const STATUS_ESTOQUE_PERMITIDOS = new Set(['NORMAL', 'BAIXO', 'SEM_ESTOQUE']);
+const STATUS_PRODUTO_PERMITIDOS = new Set(['ATIVO', 'INATIVO', 'TODOS']);
 
 function erroComStatus(mensagem, statusCode = 400, codigo = 'VALIDATION_ERROR', campos = {}) {
   const erro = new Error(mensagem);
@@ -85,7 +86,14 @@ function normalizarProduto(produto) {
 }
 
 function validarFiltros(filtros = {}) {
-  const camposPermitidos = new Set(['busca', 'categoriaId', 'statusEstoque', 'pagina', 'limite']);
+  const camposPermitidos = new Set([
+    'busca',
+    'categoriaId',
+    'statusEstoque',
+    'statusProduto',
+    'pagina',
+    'limite',
+  ]);
   const desconhecidos = Object.keys(filtros).filter((campo) => !camposPermitidos.has(campo));
   if (desconhecidos.length > 0) {
     throw erroComStatus(
@@ -99,11 +107,16 @@ function validarFiltros(filtros = {}) {
   if (statusEstoque && !STATUS_ESTOQUE_PERMITIDOS.has(statusEstoque)) {
     throw erroComStatus('O filtro de estoque é inválido.', 400, 'STATUS_ESTOQUE_INVALIDO');
   }
+  const statusProduto = filtros.statusProduto || 'ATIVO';
+  if (!STATUS_PRODUTO_PERMITIDOS.has(statusProduto)) {
+    throw erroComStatus('O filtro de status é inválido.', 400, 'STATUS_PRODUTO_INVALIDO');
+  }
 
   return {
     busca: validarBusca(filtros.busca),
     categoriaId: validarCategoriaFiltro(filtros.categoriaId),
     statusEstoque,
+    statusProduto,
   };
 }
 

@@ -3,12 +3,12 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './dashboard/DashboardPage';
+import ProductsPage from './products/ProductsPage';
 import '../css/tailwind.css';
 import '../css/app.css';
 import '../css/login.css';
 
 const LEGACY_ROUTES = new Set([
-  '/produtos',
   '/estoque',
   '/recebimentos',
   '/expedicoes',
@@ -56,6 +56,8 @@ function App() {
         <Route path="/login.html" element={<LoginPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/dashboard.html" element={<DashboardPage />} />
+        <Route path="/produtos" element={<ProductsPage />} />
+        <Route path="/produtos.html" element={<ProductsPage />} />
         <Route path="*" element={<LegacyRouteBridge />} />
       </Routes>
     </BrowserRouter>

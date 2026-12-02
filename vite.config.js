@@ -12,7 +12,6 @@ const FRONTEND_SRC = path.resolve(FRONTEND_ROOT, 'src');
 
 // Mapeamento de rotas MPA para arquivos HTML no desenvolvimento
 const PAGINAS_MPA = {
-  produtos: 'src/pages/produtos/index.html',
   estoque: 'src/pages/estoque/index.html',
   recebimentos: 'src/pages/recebimentos/index.html',
   expedicoes: 'src/pages/expedicoes/index.html',
@@ -79,7 +78,7 @@ function mpaMiddleware() {
         const rota = (partes[0] || 'login').replace(/\.(?:js|html)$/, '');
 
         if (
-          ['login', 'dashboard'].includes(rota) &&
+          ['login', 'dashboard', 'produtos'].includes(rota) &&
           [
             `/${rota}`,
             `/${rota}/`,

@@ -148,6 +148,11 @@ describe("Produtos - listagem e filtros", () => {
     expect(resultado.status).toBe(400);
   });
 
+  test("statusProduto inválido -> 400", async () => {
+    const resultado = await requisitar("/api/produtos?statusProduto=INEXISTENTE", { token });
+    expect(resultado.status).toBe(400);
+  });
+
   test("parâmetro desconhecido -> 400", async () => {
     const resultado = await requisitar("/api/produtos?outrocampo=1", { token });
     expect(resultado.status).toBe(400);
@@ -222,8 +227,9 @@ describe("Produtos - edição e inativação", () => {
   });
 
   test("PATCH atualiza produto e rota de desativação faz inativação lógica", async () => {
+    const codigo = `TESTE-PROD-EDITAR-${sufixo()}`;
     const criado = await criarProdutoViaApi(token, {
-      codigo: `TESTE-PROD-EDITAR-${sufixo()}`,
+      codigo,
       nome: "Produto antes da edição",
       categoriaId: await categoriaValida(),
     });
@@ -245,6 +251,13 @@ describe("Produtos - edição e inativação", () => {
       );
       expect(desativar.status).toBe(200);
       expect(desativar.corpo.sucesso).toBe(true);
+
+      const inativos = await requisitar(
+        `/api/produtos?statusProduto=INATIVO&busca=${codigo}`,
+        { token: tokenAdmin },
+      );
+      expect(inativos.status).toBe(200);
+      expect(inativos.corpo.dados.some((produto) => produto.id === produtoId)).toBe(true);
 
       const auditorias = await consultar(
         `SELECT usuario_id FROM auditorias

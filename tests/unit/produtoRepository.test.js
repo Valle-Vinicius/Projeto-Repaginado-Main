@@ -1,9 +1,10 @@
 "use strict";
 
 const mockConexao = { execute: jest.fn() };
+const mockExecutarQuery = jest.fn();
 
 jest.mock("../../backend/config/database", () => ({
-  executarQuery: jest.fn(),
+  executarQuery: mockExecutarQuery,
   executarTransacao: (callback) => callback(mockConexao),
 }));
 jest.mock("../../backend/repositories/auditoriaRepository", () => ({
@@ -18,8 +19,35 @@ function linhas(rows) {
 }
 
 beforeEach(() => {
+  mockExecutarQuery.mockReset();
   mockConexao.execute.mockReset();
   auditoriaRepository.registrarNaConexao.mockClear();
+});
+
+describe("Listagem de produtos por status", () => {
+  test("mantém produtos ativos como padrão", async () => {
+    mockExecutarQuery.mockResolvedValueOnce([{ total: 0 }]).mockResolvedValueOnce([]);
+
+    await produtoRepository.buscarProdutos();
+
+    expect(mockExecutarQuery.mock.calls[0][0]).toContain("WHERE p.ativo = TRUE");
+    expect(mockExecutarQuery.mock.calls[1][0]).toContain("WHERE p.ativo = TRUE");
+  });
+
+  test("lista status ativo e inativo sem restringir o resultado a ativos", async () => {
+    mockExecutarQuery
+      .mockResolvedValueOnce([{ total: 1 }])
+      .mockResolvedValueOnce([{ id: 8, statusProduto: "INATIVO" }]);
+
+    const resultado = await produtoRepository.buscarProdutos({ statusProduto: "TODOS" });
+
+    expect(resultado.dados[0].statusProduto).toBe("INATIVO");
+    expect(mockExecutarQuery.mock.calls[0][0]).not.toContain("WHERE p.ativo = TRUE");
+    expect(mockExecutarQuery.mock.calls[0][0]).not.toContain("WHERE p.ativo = FALSE");
+    expect(mockExecutarQuery.mock.calls[1][0]).toContain(
+      "CASE WHEN p.ativo = TRUE THEN 'ATIVO' ELSE 'INATIVO' END",
+    );
+  });
 });
 
 describe("Desativação segura de produto", () => {

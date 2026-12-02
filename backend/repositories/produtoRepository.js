@@ -10,14 +10,28 @@ async function buscarCategorias() {
   `);
 }
 
-async function buscarProdutos({ busca = '', categoriaId = null, pagina = 1, limite = 20 } = {}) {
+async function buscarProdutos({
+  busca = '',
+  categoriaId = null,
+  statusProduto = 'ATIVO',
+  pagina = 1,
+  limite = 20,
+} = {}) {
   const valores = [];
-  const filtros = ['p.ativo = TRUE'];
+  const filtros = [];
+
+  if (statusProduto === 'ATIVO') {
+    filtros.push('p.ativo = TRUE');
+  } else if (statusProduto === 'INATIVO') {
+    filtros.push('p.ativo = FALSE');
+  }
 
   if (busca) {
     const termo = `%${busca}%`;
-    filtros.push("(p.nome ILIKE ? OR p.codigo ILIKE ? OR COALESCE(p.descricao, '') ILIKE ?)");
-    valores.push(termo, termo, termo);
+    filtros.push(
+      "(p.nome ILIKE ? OR p.codigo ILIKE ? OR COALESCE(p.descricao, '') ILIKE ? OR COALESCE(c.nome, '') ILIKE ?)"
+    );
+    valores.push(termo, termo, termo, termo);
   }
 
   if (categoriaId !== null) {
@@ -25,6 +39,7 @@ async function buscarProdutos({ busca = '', categoriaId = null, pagina = 1, limi
     valores.push(categoriaId);
   }
 
+  const where = filtros.length > 0 ? `WHERE ${filtros.join(' AND ')}` : '';
   const offset = (pagina - 1) * limite;
 
   // Count total
@@ -33,7 +48,7 @@ async function buscarProdutos({ busca = '', categoriaId = null, pagina = 1, limi
     SELECT COUNT(DISTINCT p.id) AS total
     FROM produtos p
     LEFT JOIN categorias c ON c.id = p.categoria_id
-    WHERE ${filtros.join(' AND ')}
+    ${where}
   `,
     valores
   );
@@ -61,7 +76,7 @@ async function buscarProdutos({ busca = '', categoriaId = null, pagina = 1, limi
         WHEN COALESCE(SUM(CASE WHEN l.ativo = TRUE THEN l.quantidade_atual ELSE 0 END), 0) <= p.estoque_minimo THEN 'BAIXO'
         ELSE 'NORMAL'
       END AS status,
-      'ATIVO' AS statusProduto
+      CASE WHEN p.ativo = TRUE THEN 'ATIVO' ELSE 'INATIVO' END AS statusProduto
     FROM produtos p
     LEFT JOIN categorias c ON c.id = p.categoria_id
     LEFT JOIN lotes l
@@ -77,9 +92,9 @@ async function buscarProdutos({ busca = '', categoriaId = null, pagina = 1, limi
       WHERE status = 'CONFIRMADA'
       GROUP BY produto_id
     ) m ON m.produto_id = p.id
-    WHERE ${filtros.join(' AND ')}
+    ${where}
     GROUP BY p.id, p.codigo, p.nome, p.descricao, p.categoria_id, c.nome,
-      p.estoque_minimo, p.unidade, p.possui_validade, p.criado_em, p.atualizado_em,
+      p.estoque_minimo, p.unidade, p.possui_validade, p.ativo, p.criado_em, p.atualizado_em,
       m.ultimaMovimentacao
     ORDER BY p.criado_em DESC, p.id DESC
     LIMIT ? OFFSET ?
