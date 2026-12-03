@@ -28,8 +28,8 @@
   justify-content: space-between;
   gap: 28px;
   overflow: hidden;
-  margin-bottom: 22px;
-  padding: 22px 24px;
+  margin-bottom: 20px;
+  padding: 19px 22px;
   background: var(--bc-primary);
   border: 1px solid var(--bc-primary);
   border-radius: var(--bc-radius-md);
@@ -252,11 +252,9 @@
 }
 
 .estoque-metric-card small {
-  overflow: hidden;
   color: var(--muted-light, var(--bc-text-muted));
   font-size: 9px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.4;
 }
 
 .estoque-alert {
@@ -416,36 +414,86 @@
 .estoque-table,
 .movimentacoes-table {
   width: 100%;
+  min-width: 0;
+  table-layout: fixed;
   border-collapse: collapse;
 }
 
-.estoque-table {
-  min-width: 900px;
+.estoque-table th:first-child {
+  width: 31%;
 }
 
-.movimentacoes-table {
-  min-width: 780px;
+.estoque-table th:nth-child(2) {
+  width: 14%;
+}
+
+.estoque-table th:nth-child(3) {
+  width: 11%;
+}
+
+.estoque-table th:nth-child(4) {
+  width: 8%;
+}
+
+.estoque-table th:nth-child(5) {
+  width: 14%;
+}
+
+.estoque-table th:nth-child(6) {
+  width: 17%;
+}
+
+.estoque-table th:last-child {
+  width: 5%;
+}
+
+.movimentacoes-table th:nth-child(1) {
+  width: 17%;
+}
+
+.movimentacoes-table th:nth-child(2) {
+  width: 24%;
+}
+
+.movimentacoes-table th:nth-child(3) {
+  width: 12%;
+}
+
+.movimentacoes-table th:nth-child(4) {
+  width: 11%;
+}
+
+.movimentacoes-table th:nth-child(5) {
+  width: 17%;
+}
+
+.movimentacoes-table th:nth-child(6) {
+  width: 19%;
 }
 
 .estoque-table th,
 .movimentacoes-table th {
-  padding: 12px 13px;
+  padding: 10px 9px;
   color: var(--bc-text-muted);
   background: var(--bc-surface-subtle);
   border-bottom: 1px solid var(--bc-border);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  line-height: 1.35;
   text-align: left;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  vertical-align: bottom;
 }
 
 .estoque-table td,
 .movimentacoes-table td {
-  padding: 13px;
+  padding: 11px 9px;
   color: var(--ink-light, var(--bc-text-secondary));
   border-bottom: 1px solid var(--bc-border);
   font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
   vertical-align: middle;
 }
 
@@ -467,14 +515,14 @@
 .estoque-produto-cell {
   display: flex;
   align-items: center;
-  min-width: 250px;
-  gap: 12px;
+  min-width: 0;
+  gap: 10px;
 }
 
 .estoque-produto-avatar {
   display: grid;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   flex: 0 0 auto;
   place-items: center;
   color: var(--estoque-blue);
@@ -494,9 +542,7 @@
 .estoque-produto-nome,
 .estoque-produto-sku {
   display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .estoque-produto-nome {
@@ -511,6 +557,16 @@
   font-family: var(--bc-font-mono);
   font-size: 9px;
   font-weight: 600;
+  line-height: 1.35;
+}
+
+.estoque-table th:nth-child(3),
+.estoque-table th:nth-child(4),
+.estoque-table td.estoque-quantidade,
+.estoque-table td.estoque-minimo,
+.movimentacoes-table th:nth-child(4),
+.movimentacoes-table td.movimentacao-quantidade {
+  text-align: right;
 }
 
 .estoque-table td.estoque-quantidade {
@@ -557,7 +613,7 @@
 .movimentacao-data {
   color: var(--bc-text-muted);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .estoque-table-action {
@@ -591,10 +647,14 @@
   font-weight: 700;
 }
 
+.estoque-table td.estoque-status-cell {
+  overflow-wrap: normal;
+}
+
 .movimentacao-tipo {
   display: inline-flex;
   align-items: center;
-  padding: 5px 9px;
+  padding: 4px 7px;
   border: 1px solid transparent;
   border-radius: 999px;
   font-size: 9px;
@@ -612,6 +672,17 @@
   color: var(--bc-danger);
   background: var(--baby-red-soft, var(--bc-danger-soft));
   border-color: var(--bc-danger-soft);
+}
+
+.movimentacoes-table th:nth-child(3),
+.movimentacoes-table td.movimentacao-tipo-cell {
+  text-align: center;
+}
+
+.movimentacoes-table td.movimentacao-responsavel,
+.movimentacoes-table td.movimentacao-motivo,
+.movimentacoes-table td.movimentacao-produto {
+  overflow-wrap: anywhere;
 }
 
 .movimentacao-quantidade {
@@ -863,8 +934,8 @@ body.modal-open {
   .estoque-heading-row {
     align-items: flex-start;
     flex-direction: column;
-    gap: 20px;
-    padding: 24px;
+    gap: 14px;
+    padding: 18px 17px;
   }
 
   .estoque-heading-row::after {
@@ -913,7 +984,16 @@ body.modal-open {
     font-size: 20px;
   }
 
-  .estoque-action-group,
+  .estoque-heading-row .estoque-action-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .estoque-heading-row .estoque-action-group > .voltar-button {
+    grid-column: 1 / -1;
+  }
+
   .modal-actions {
     align-items: stretch;
     flex-direction: column;
@@ -944,45 +1024,97 @@ body.modal-open {
   }
 }
 
+@media (min-width: 701px) and (max-width: 1400px) {
+  .estoque-table-wrap.responsive-table-container,
+  .movimentacoes-table-wrap.responsive-table-container {
+    overflow-x: visible !important;
+  }
+
+  table.estoque-table.responsive-table,
+  table.movimentacoes-table.responsive-table {
+    display: table;
+    table-layout: fixed;
+  }
+
+  table.estoque-table.responsive-table thead,
+  table.movimentacoes-table.responsive-table thead {
+    display: table-header-group;
+  }
+
+  table.estoque-table.responsive-table tbody,
+  table.movimentacoes-table.responsive-table tbody {
+    display: table-row-group;
+  }
+
+  table.estoque-table.responsive-table tbody tr:not(.responsive-table-empty),
+  table.movimentacoes-table.responsive-table tbody tr:not(.responsive-table-empty) {
+    display: table-row;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  table.estoque-table.responsive-table tbody td,
+  table.movimentacoes-table.responsive-table tbody td {
+    display: table-cell;
+    padding: 11px 9px !important;
+    border-bottom: 1px solid var(--bc-border) !important;
+  }
+
+  table.estoque-table.responsive-table .responsive-table-label,
+  table.movimentacoes-table.responsive-table .responsive-table-label {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  table.estoque-table.responsive-table tbody td:last-child {
+    display: none !important;
+  }
+}
+
 @media (min-width: 1024px) and (min-height: 600px) {
   html:has(.estoque-content),
   body.estoque-page {
-    height: 100%;
-    overflow: hidden;
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   body.estoque-page .dashboard-shell {
-    height: 100vh;
-    min-height: 0;
+    height: auto;
+    min-height: 100vh;
   }
 
   body.estoque-page .dashboard-main {
-    display: flex;
-    height: 100vh;
-    min-height: 0;
-    flex-direction: column;
-    overflow: hidden;
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
   }
 
   body.estoque-page .topbar {
-    flex: 0 0 88px;
+    min-height: 80px;
   }
 
   body.estoque-page .estoque-content {
     display: grid;
     height: auto;
     min-height: 0;
-    flex: 1 1 0;
     grid-template-areas:
-      "heading heading"
-      "metrics metrics"
-      "alert alert"
-      "inventory movements";
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    grid-template-rows: auto auto auto minmax(0, 1fr);
+      "heading"
+      "metrics"
+      "alert"
+      "inventory"
+      "movements";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto;
+    align-content: start;
     gap: 12px;
     margin: 0 auto;
-    padding: clamp(12px, 2vh, 20px) clamp(20px, 3vw, 44px);
+    padding: 18px clamp(20px, 3vw, 44px) 44px;
   }
 
   .estoque-heading-row {
@@ -1030,9 +1162,7 @@ body.modal-open {
   .movimentacoes-panel {
     display: flex;
     min-width: 0;
-    min-height: 0;
     flex-direction: column;
-    overflow: hidden;
     margin: 0;
     padding: 14px 16px;
   }
@@ -1048,7 +1178,6 @@ body.modal-open {
   .estoque-toolbar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
-    flex: 0 0 auto;
     padding-bottom: 12px;
   }
 
@@ -1063,15 +1192,14 @@ body.modal-open {
   }
 
   .estoque-table-heading {
-    flex: 0 0 auto;
     padding: 13px 0 10px;
   }
 
   .estoque-table-wrap,
   .movimentacoes-table-wrap {
     min-height: 0;
-    flex: 1 1 auto;
-    overflow: auto;
+    overflow-x: auto;
+    overflow-y: visible;
   }
 }
 

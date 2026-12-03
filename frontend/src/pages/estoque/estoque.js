@@ -175,6 +175,7 @@ function criarCelula(texto, classe = '') {
 function criarLinhaProduto(produto) {
   const linha = document.createElement('tr');
   const produtoCell = document.createElement('td');
+  const produtoWrap = document.createElement('div');
   const avatar = document.createElement('span');
   const textoProduto = document.createElement('div');
   const nome = document.createElement('strong');
@@ -183,7 +184,7 @@ function criarLinhaProduto(produto) {
   const status = document.createElement('span');
   const estado = estadoEstoque(produto);
 
-  produtoCell.className = 'estoque-produto-cell';
+  produtoWrap.className = 'estoque-produto-cell';
   avatar.className = 'estoque-produto-avatar';
   avatar.textContent = String(produto.nome || '?').trim().charAt(0).toLocaleUpperCase('pt-BR');
   textoProduto.className = 'estoque-produto-texto';
@@ -192,7 +193,8 @@ function criarLinhaProduto(produto) {
   codigo.className = 'estoque-produto-sku';
   codigo.textContent = produto.codigo || 'Sem código';
   textoProduto.append(nome, codigo);
-  produtoCell.append(avatar, textoProduto);
+  produtoWrap.append(avatar, textoProduto);
+  produtoCell.appendChild(produtoWrap);
 
   statusCell.className = 'estoque-status-cell';
   status.className = `estoque-status ${classeStatus(estado)}`;
