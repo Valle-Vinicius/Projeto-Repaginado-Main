@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './dashboard/DashboardPage';
 import ProductsPage from './products/ProductsPage';
+import { configurarAtalhos } from '../js/core/keyboard-shortcuts.js';
 import '../css/tailwind.css';
 import '../css/app.css';
 import '../css/login.css';
@@ -48,6 +49,8 @@ function LegacyRouteBridge() {
 }
 
 function App() {
+  React.useEffect(() => configurarAtalhos(), []);
+
   return (
     <BrowserRouter>
       <Routes>

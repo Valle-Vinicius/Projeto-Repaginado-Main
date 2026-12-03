@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import logo from '../../assets/images/babycare-logo.png';
 import { API_URL, lerRespostaApi } from '../api';
+import { solicitarTexto } from '../../js/core/ui.js';
 
 type Message = {
   text: string;
@@ -152,7 +153,17 @@ function LoginPage() {
   }
 
   async function handleForgotPassword() {
-    const emailInformado = window.prompt('Informe seu e-mail cadastrado:');
+    const emailInformado = await solicitarTexto(
+      'Informe seu e-mail cadastrado:',
+      'Recuperar senha',
+      {
+        label: 'E-mail',
+        placeholder: 'seuemail@babycare.com',
+        tipo: 'email',
+        autocomplete: 'email',
+        botaoConfirmar: 'Enviar instruções',
+      }
+    );
     if (!emailInformado?.trim()) {
       return;
     }

@@ -60,7 +60,7 @@
               <option value="false">Inativos</option></select
             ><button id="atualizar" class="secondary-button" type="button">Atualizar</button>
             <button id="usuExportarCsv" type="button" class="export-button">Exportar CSV</button>
-            <button id="novoUsuario" class="primary-button" type="button">Novo usuário</button>
+            <button id="novoUsuario" class="primary-button" type="button" data-shortcut="new">Novo usuário</button>
           </section>
           <section class="panel">
             <div class="panel-title">
@@ -96,7 +96,7 @@
     </div>
 
     <div id="modal" class="modal" hidden>
-      <div class="modal-card">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
         <div class="modal-header">
           <div>
             <span class="eyebrow">CADASTRO</span>

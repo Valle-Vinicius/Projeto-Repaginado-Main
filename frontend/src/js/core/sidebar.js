@@ -92,6 +92,9 @@ export function montarSidebar() {
         <img src="${logoUrl}" alt="Babycare">
         <span class="brand-caption">GESTÃO COM CUIDADO</span>
       </a>
+      <button id="collapseSidebarButton" class="icon-button sidebar-collapse" type="button" aria-label="Recolher menu" title="Recolher menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg>
+      </button>
       <button id="closeSidebarButton" class="icon-button sidebar-close" type="button" aria-label="Fechar menu">×</button>
     </div>
     <label class="sidebar-search" for="sidebarSearch">
@@ -110,7 +113,7 @@ export function montarSidebar() {
           const badge = tipoBadge
             ? `<span class="sidebar-badge sidebar-badge-${tipoBadge}" data-sidebar-badge="${tipoBadge}" hidden></span>`
             : '';
-          return `<a class="nav-link${ativo ? ' active' : ''}" href="./${href}"${ativo ? ' aria-current="page"' : ''}><svg aria-hidden="true" viewBox="0 0 24 24">${icon}</svg><span>${label}</span>${badge}</a>`;
+          return `<a class="nav-link${ativo ? ' active' : ''}" href="./${href}" title="${label}"${ativo ? ' aria-current="page"' : ''}><svg aria-hidden="true" viewBox="0 0 24 24">${icon}</svg><span>${label}</span>${badge}</a>`;
         })
         .join('')}
     </nav>
@@ -129,6 +132,21 @@ export function montarSidebar() {
 
   const abrir = document.querySelector('#openSidebarButton');
   const fechar = document.querySelector('#closeSidebarButton');
+  const recolher = document.querySelector('#collapseSidebarButton');
+  const atualizarBotaoRecolher = () => {
+    const recolhida = document.body.classList.contains('sidebar-collapsed');
+    recolher?.setAttribute('aria-label', recolhida ? 'Expandir menu' : 'Recolher menu');
+    recolher?.setAttribute('title', recolhida ? 'Expandir menu' : 'Recolher menu');
+    recolher?.setAttribute('aria-pressed', String(recolhida));
+  };
+  document.body.classList.toggle('sidebar-collapsed', window.BabycareCore.lerSidebarRecolhida());
+  atualizarBotaoRecolher();
+  recolher?.addEventListener('click', () => {
+    const recolhida = !document.body.classList.contains('sidebar-collapsed');
+    document.body.classList.toggle('sidebar-collapsed', recolhida);
+    window.BabycareCore.salvarSidebarRecolhida(recolhida);
+    atualizarBotaoRecolher();
+  });
   abrir?.addEventListener('click', () => document.body.classList.add('sidebar-open'));
   fechar?.addEventListener('click', () => document.body.classList.remove('sidebar-open'));
   sidebar

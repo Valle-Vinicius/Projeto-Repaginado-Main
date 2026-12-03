@@ -19,7 +19,6 @@ const formMessage = document.querySelector('#productFormMessage');
 const submitButton = form.querySelector('button[type="submit"]');
 const categorySelect = document.querySelector('#categoria');
 const sidebarSearch = document.querySelector('#sidebarSearch');
-const topbarSearch = document.querySelector('#topbarSearch');
 const openSidebarButton = document.querySelector('#openSidebarButton');
 const closeSidebarButton = document.querySelector('#closeSidebarButton');
 
@@ -179,12 +178,6 @@ function configurarNavegacao() {
 
   document.querySelectorAll('.nav-link').forEach((link) => {
     link.addEventListener('click', () => document.body.classList.remove('sidebar-open'));
-  });
-
-  topbarSearch?.addEventListener('search', () => {
-    if (topbarSearch.value.trim()) {
-      mostrarToast('Use a busca lateral para localizar uma seção do painel.');
-    }
   });
 
   sidebarSearch?.addEventListener('input', () => {

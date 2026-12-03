@@ -12,6 +12,7 @@ import {
   mostrarToast,
   conectarBuscaTopbar,
   exportarCSV,
+  confirmar as confirmarAcao,
 } from '../../js/core/ui.js';
 
 const PRODUTOS_API_URL = `${API_URL}/produtos`;
@@ -249,7 +250,7 @@ function criarLinha(produto) {
 }
 
 async function inativarProduto(produto, botao) {
-  const confirmar = window.confirm(
+  const confirmar = await confirmarAcao(
     `Inativar "${produto.nome}"? O produto sairá do catálogo operacional, mas seu histórico será preservado.`
   );
   if (!confirmar) {

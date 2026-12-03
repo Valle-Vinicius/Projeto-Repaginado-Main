@@ -3,8 +3,23 @@ import { formatarData } from './date-formatters.js';
 import { fetchAPI } from './api.js';
 import { montarSidebar } from './sidebar.js';
 import { configurarTabelasResponsivas } from './responsive-tables.js';
+import { conectarBuscaTopbar } from './ui.js';
+import { configurarAtalhos } from './keyboard-shortcuts.js';
+import {
+  carregarFiltros,
+  lerSidebarRecolhida,
+  salvarFiltros,
+  salvarSidebarRecolhida,
+} from './preferences.js';
 
-export { formatarData };
+export {
+  formatarData,
+  configurarAtalhos,
+  carregarFiltros,
+  lerSidebarRecolhida,
+  salvarFiltros,
+  salvarSidebarRecolhida,
+};
 
 const CHAVES_USUARIO = ['babycareUsuario', 'babycareUser'];
 
@@ -101,29 +116,6 @@ export async function requisitar(url, opcoes = {}) {
   return corpo;
 }
 
-/** Salva filtros/preferências de uma página no localStorage. */
-export function salvarFiltros(chave, dados) {
-  try {
-    const atual = JSON.parse(localStorage.getItem(`babycare:filtros:${chave}`) || '{}');
-    localStorage.setItem(
-      `babycare:filtros:${chave}`,
-      JSON.stringify({ ...atual, ...dados })
-    );
-  } catch {
-    // falha silenciosa: persistência é opcional
-  }
-}
-
-/** Carrega filtros/preferências de uma página do localStorage. */
-export function carregarFiltros(chave) {
-  try {
-    const bruto = localStorage.getItem(`babycare:filtros:${chave}`);
-    return bruto ? JSON.parse(bruto) : {};
-  } catch {
-    return {};
-  }
-}
-
 /** Cria um elemento de estado vazio padrão com mensagem e ação opcional. */
 export function criarEstadoVazio(mensagem, acaoLabel, acaoCallback) {
   const container = document.createElement('div');
@@ -145,59 +137,6 @@ export function criarEstadoVazio(mensagem, acaoLabel, acaoCallback) {
   }
 
   return container;
-}
-
-/** Configura atalhos de teclado globais sem interferir em inputs. */
-export function configurarAtalhos(opcoes = {}) {
-  const { onBuscaGlobal, onFecharModal, onSubmitForm } = opcoes;
-
-  document.addEventListener('keydown', (evento) => {
-    const alvo = evento.target;
-    const editavel =
-      alvo.tagName === 'INPUT' ||
-      alvo.tagName === 'TEXTAREA' ||
-      alvo.tagName === 'SELECT' ||
-      alvo.isContentEditable;
-    if (editavel) return;
-
-    if (evento.ctrlKey && evento.key.toLowerCase() === 'k') {
-      evento.preventDefault();
-      if (onBuscaGlobal) {
-        onBuscaGlobal();
-        return;
-      }
-      const buscaSidebar = document.querySelector('#sidebarSearch');
-      if (buscaSidebar) {
-        buscaSidebar.focus();
-      }
-    }
-
-    if (evento.key === 'Escape') {
-      if (onFecharModal) {
-        onFecharModal();
-        return;
-      }
-      const modalAberto = document.querySelector('[role="dialog"]:not([hidden])');
-      if (modalAberto) {
-        const btnFechar = modalAberto.querySelector(
-          '[aria-label*="Fechar"], [aria-label*="fechar"], .modal-close, .close-button'
-        );
-        if (btnFechar) btnFechar.click();
-      }
-    }
-
-    if (evento.ctrlKey && evento.key === 'Enter') {
-      if (onSubmitForm) {
-        onSubmitForm();
-        return;
-      }
-      const formAtivo = document.querySelector('form:not([novalidate])');
-      if (formAtivo && !formAtivo.querySelector('button[type="submit"]:disabled')) {
-        const btnSubmit = formAtivo.querySelector('button[type="submit"]');
-        if (btnSubmit) btnSubmit.click();
-      }
-    }
-  });
 }
 
 /** Adiciona um botão "Voltar" simples que usa o histórico do navegador. */
@@ -291,6 +230,8 @@ window.BabycareCore = {
   requisitar,
   salvarFiltros,
   carregarFiltros,
+  lerSidebarRecolhida,
+  salvarSidebarRecolhida,
   criarEstadoVazio,
   configurarAtalhos,
   adicionarBotaoVoltar,
@@ -302,6 +243,8 @@ window.BabycareCore = {
 
 if (document.querySelector('#sidebar')) {
   montarSidebar();
+  configurarAtalhos();
+  conectarBuscaTopbar();
 }
 
 configurarTabelasResponsivas();

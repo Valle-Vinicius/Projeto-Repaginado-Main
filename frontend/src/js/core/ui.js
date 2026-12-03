@@ -264,85 +264,238 @@ export function escapeHtml(texto) {
   return d.innerHTML;
 }
 
-export function confirmar(
-  mensagem,
-  titulo = 'Confirmar ação',
-  botaoConfirmar = 'Confirmar',
-  botaoCancelar = 'Cancelar'
-) {
+function abrirDialogo({ mensagem, titulo, botaoConfirmar, botaoCancelar, campo }) {
   return new Promise((resolve) => {
     let overlay = document.querySelector('#confirmOverlay');
     if (!overlay) {
       overlay = document.createElement('div');
       overlay.id = 'confirmOverlay';
       overlay.className = 'confirm-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
       document.body.appendChild(overlay);
     }
 
     overlay.innerHTML = `
-      <div class="confirm-modal">
-        <h3 class="confirm-title">${escapeHtml(titulo)}</h3>
-        <p class="confirm-message">${escapeHtml(mensagem)}</p>
+      <form class="confirm-modal confirm-form" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+        <h3 id="confirmTitle" class="confirm-title">${escapeHtml(titulo)}</h3>
+        <p id="confirmMessage" class="confirm-message">${escapeHtml(mensagem)}</p>
+        ${
+          campo
+            ? `<label class="confirm-field">${escapeHtml(campo.label)}<input class="confirm-input" type="${escapeHtml(campo.tipo)}" aria-label="${escapeHtml(campo.label)}" autocomplete="${escapeHtml(campo.autocomplete)}" placeholder="${escapeHtml(campo.placeholder)}" value="${escapeHtml(campo.valor)}"></label>`
+            : ''
+        }
         <div class="confirm-actions">
           <button class="confirm-cancel" type="button">${escapeHtml(botaoCancelar)}</button>
-          <button class="confirm-ok" type="button">${escapeHtml(botaoConfirmar)}</button>
+          <button class="confirm-ok" type="submit">${escapeHtml(botaoConfirmar)}</button>
         </div>
-      </div>
+      </form>
     `;
 
-    const btnOk = overlay.querySelector('.confirm-ok');
+    const form = overlay.querySelector('.confirm-form');
+    const campoTexto = overlay.querySelector('.confirm-input');
     const btnCancel = overlay.querySelector('.confirm-cancel');
+    const focoAnterior = document.activeElement;
+    let resolvido = false;
 
     const fechar = (resultado) => {
+      if (resolvido) return;
+      resolvido = true;
       overlay.classList.remove('aberto');
-      btnOk.removeEventListener('click', onOk);
+      overlay.setAttribute('aria-hidden', 'true');
+      form.removeEventListener('submit', onSubmit);
       btnCancel.removeEventListener('click', onCancel);
       overlay.removeEventListener('click', onOverlay);
       document.removeEventListener('keydown', onKey);
+      if (focoAnterior instanceof HTMLElement && focoAnterior.isConnected) {
+        focoAnterior.focus();
+      }
       resolve(resultado);
     };
 
-    const onOk = () => fechar(true);
-    const onCancel = () => fechar(false);
+    const onSubmit = (e) => {
+      e.preventDefault();
+      fechar(campoTexto ? campoTexto.value : true);
+    };
+    const onCancel = () => fechar(campo ? null : false);
     const onOverlay = (e) => {
-      if (e.target === overlay) {
-        fechar(false);
-      }
+      if (e.target === overlay) onCancel();
     };
     const onKey = (e) => {
-      if (e.key === 'Escape') {
-        fechar(false);
-      }
+      if (e.key === 'Escape') onCancel();
     };
 
-    btnOk.addEventListener('click', onOk);
+    form.addEventListener('submit', onSubmit);
     btnCancel.addEventListener('click', onCancel);
     overlay.addEventListener('click', onOverlay);
     document.addEventListener('keydown', onKey);
-
+    overlay.setAttribute('aria-hidden', 'false');
     overlay.classList.add('aberto');
-    btnOk.focus();
+    (campoTexto || overlay.querySelector('.confirm-ok')).focus();
   });
 }
 
+export function confirmar(
+  mensagem,
+  titulo = 'Confirmar ação',
+  botaoConfirmar = 'Confirmar',
+  botaoCancelar = 'Cancelar'
+) {
+  return abrirDialogo({ mensagem, titulo, botaoConfirmar, botaoCancelar, campo: null });
+}
+
+export function solicitarTexto(
+  mensagem,
+  titulo = 'Informe um valor',
+  {
+    label = 'Valor',
+    placeholder = '',
+    tipo = 'text',
+    autocomplete = 'off',
+    valor = '',
+    botaoConfirmar = 'Continuar',
+    botaoCancelar = 'Cancelar',
+  } = {}
+) {
+  return abrirDialogo({
+    mensagem,
+    titulo,
+    botaoConfirmar,
+    botaoCancelar,
+    campo: {
+      label,
+      placeholder,
+      tipo: tipo === 'email' ? 'email' : 'text',
+      autocomplete,
+      valor,
+    },
+  });
+}
+
+const topbarBindings = new WeakMap();
+
 export function conectarBuscaTopbar(campoBuscaPagina) {
-  const topbarBusca = document.querySelector('#topbarSearch');
-  if (!topbarBusca || !campoBuscaPagina) {
-    return;
+  const topbarBusca = document.querySelector(
+    '#topbarSearch, .bc-topbar .bc-global-search input[type="search"]'
+  );
+  if (!topbarBusca) return;
+  topbarBusca.setAttribute('aria-keyshortcuts', '/');
+  topbarBusca.title = 'Pressione / ou Ctrl+K para pesquisar';
+
+  const seletorConteudo = topbarBusca.dataset.searchSelector;
+  const campoDetectado =
+    campoBuscaPagina ||
+    document.querySelector('main input[type="search"]:not(#topbarSearch)');
+  let modo =
+    topbarBusca.dataset.searchMode ||
+    (campoDetectado ? 'field' : seletorConteudo ? 'content' : 'navigation');
+  const campo = modo === 'field' ? campoDetectado : null;
+  if (modo === 'field' && !campo) {
+    modo = seletorConteudo ? 'content' : 'navigation';
   }
 
-  topbarBusca.addEventListener('search', () => {
-    const termo = topbarBusca.value.trim();
-    if (termo) {
-      campoBuscaPagina.value = termo;
-      campoBuscaPagina.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-  });
+  const atual = topbarBindings.get(topbarBusca);
+  if (atual && atual.campo === campo && atual.modo === modo) {
+    if (campo && campo.value) topbarBusca.value = campo.value;
+    return;
+  }
+  atual?.limpar();
 
-  campoBuscaPagina.addEventListener('input', () => {
-    if (!campoBuscaPagina.value.trim()) {
-      topbarBusca.value = '';
+  const remover = [];
+  let observador;
+  const adicionar = (elemento, evento, callback) => {
+    elemento.addEventListener(evento, callback);
+    remover.push(() => elemento.removeEventListener(evento, callback));
+  };
+  const emitirInput = (elemento) => elemento.dispatchEvent(new Event('input', { bubbles: true }));
+
+  if (modo === 'field' && campo) {
+    const aplicarBusca = () => {
+      if (campo.value !== topbarBusca.value) {
+        campo.value = topbarBusca.value;
+        emitirInput(campo);
+      }
+    };
+    const sincronizarBusca = () => {
+      topbarBusca.value = campo.value;
+    };
+    adicionar(topbarBusca, 'input', aplicarBusca);
+    adicionar(topbarBusca, 'search', aplicarBusca);
+    adicionar(campo, 'input', sincronizarBusca);
+  } else if (modo === 'content' && seletorConteudo) {
+    const estadosOcultos = new WeakMap();
+    const filtrar = () => {
+      const termo = topbarBusca.value.trim().toLocaleLowerCase('pt-BR');
+      const elementos = [...document.querySelectorAll(seletorConteudo)];
+      const visiveis = elementos.filter((elemento) => {
+        if (!estadosOcultos.has(elemento)) estadosOcultos.set(elemento, elemento.hidden);
+        const corresponde = elemento.textContent.toLocaleLowerCase('pt-BR').includes(termo);
+        elemento.hidden = estadosOcultos.get(elemento) || (Boolean(termo) && !corresponde);
+        return !elemento.hidden;
+      });
+      const elementoContador = topbarBusca.dataset.searchCount
+        ? document.querySelector(topbarBusca.dataset.searchCount)
+        : null;
+      const elementoVazio = topbarBusca.dataset.searchEmpty
+        ? document.querySelector(topbarBusca.dataset.searchEmpty)
+        : null;
+      if (elementoContador) {
+        elementoContador.textContent = `${visiveis.length} registro${visiveis.length === 1 ? '' : 's'}`;
+      }
+      if (elementoVazio) elementoVazio.hidden = visiveis.length > 0;
+    };
+    adicionar(topbarBusca, 'input', filtrar);
+    adicionar(topbarBusca, 'search', filtrar);
+    const seletorObservado = topbarBusca.dataset.searchObserver || seletorConteudo.split(/\s/u)[0];
+    if (seletorObservado.startsWith('#')) {
+      const container = document.querySelector(seletorObservado);
+      if (container) {
+        observador = new MutationObserver(() => {
+          if (topbarBusca.value.trim()) filtrar();
+        });
+        observador.observe(container, { childList: true, subtree: true });
+        remover.push(() => observador.disconnect());
+      }
     }
+  } else if (modo === 'catalog') {
+    let ultimaBusca = '';
+    const abrirCatalogo = () => {
+      const termo = topbarBusca.value.trim();
+      const destino = topbarBusca.dataset.searchUrl;
+      if (!termo || !destino || termo === ultimaBusca) return;
+      ultimaBusca = termo;
+      const url = new URL(destino, window.location.href);
+      url.searchParams.set('busca', termo);
+      window.location.assign(url.href);
+    };
+    adicionar(topbarBusca, 'search', abrirCatalogo);
+    adicionar(topbarBusca, 'keydown', (evento) => {
+      if (evento.key === 'Enter') {
+        evento.preventDefault();
+        abrirCatalogo();
+      }
+    });
+  } else {
+    const buscaLateral = document.querySelector('#sidebarSearch');
+    if (buscaLateral) {
+      const aplicarBusca = () => {
+        if (buscaLateral.value !== topbarBusca.value) {
+          buscaLateral.value = topbarBusca.value;
+          emitirInput(buscaLateral);
+        }
+      };
+      const sincronizarBusca = () => {
+        topbarBusca.value = buscaLateral.value;
+      };
+      adicionar(topbarBusca, 'input', aplicarBusca);
+      adicionar(topbarBusca, 'search', aplicarBusca);
+      adicionar(buscaLateral, 'input', sincronizarBusca);
+    }
+  }
+
+  topbarBindings.set(topbarBusca, {
+    campo,
+    modo,
+    limpar: () => remover.forEach((limpar) => limpar()),
   });
 }
 
@@ -367,6 +520,7 @@ window.BabycareUI = {
   conectarBuscaTopbar,
   exportarCSV,
   confirmar,
+  solicitarTexto,
   lerUsuario,
   atualizarUsuario,
 };

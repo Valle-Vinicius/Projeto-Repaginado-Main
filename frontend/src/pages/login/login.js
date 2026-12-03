@@ -1,5 +1,5 @@
 import { API_URL } from '../../js/core/api.js';
-import { mostrarToast } from '../../js/core/ui.js';
+import { mostrarToast, solicitarTexto } from '../../js/core/ui.js';
 
 const loginForm = document.querySelector('#loginForm');
 const emailInput = document.querySelector('#email');
@@ -145,10 +145,20 @@ togglePassword.addEventListener('click', () => {
   togglePassword.setAttribute('aria-pressed', String(!senhaVisivel));
 });
 
-forgotPassword.addEventListener('click', (event) => {
+forgotPassword.addEventListener('click', async (event) => {
   event.preventDefault();
-  const email = window.prompt('Informe seu e-mail cadastrado:');
-  if (!email) {
+  const email = await solicitarTexto(
+    'Informe seu e-mail cadastrado:',
+    'Recuperar senha',
+    {
+      label: 'E-mail',
+      placeholder: 'seuemail@babycare.com',
+      tipo: 'email',
+      autocomplete: 'email',
+      botaoConfirmar: 'Enviar instruções',
+    }
+  );
+  if (!email?.trim()) {
     return;
   }
   fetch(`${API_URL}/auth/esqueci-senha`, {

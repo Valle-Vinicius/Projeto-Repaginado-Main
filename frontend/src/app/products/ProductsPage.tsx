@@ -11,6 +11,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
 import { API_URL } from '../api';
 import ModuleIcon, { type ModuleIconName } from '../components/ModuleIcon';
+import { lerSidebarRecolhida, salvarSidebarRecolhida } from '../../js/core/preferences.js';
 import logo from '../../assets/images/babycare-logo.png';
 import {
   ajustarEstoque,
@@ -27,6 +28,7 @@ import type {
   StatusEstoque,
   StatusProduto,
 } from './types';
+import { confirmar as confirmarAcao } from '../../js/core/ui.js';
 import '../dashboard/dashboard.css';
 import './products.css';
 
@@ -213,15 +215,19 @@ function Icon({
 function Sidebar({
   user,
   open,
+  collapsed,
   reduceMotion,
   onClose,
+  onToggleCollapsed,
   onLogout,
   onHelp,
 }: {
   user: UsuarioPagina;
   open: boolean;
+  collapsed: boolean;
   reduceMotion: boolean;
   onClose: () => void;
+  onToggleCollapsed: () => void;
   onLogout: () => void;
   onHelp: () => void;
 }) {
@@ -255,6 +261,18 @@ function Sidebar({
             <img src={logo} alt="Babycare" />
             <span className="bc-brand-caption">GESTÃO COM CUIDADO</span>
           </Link>
+          <button
+            className="bc-icon-button bc-sidebar-collapse"
+            type="button"
+            onClick={onToggleCollapsed}
+            aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
+            aria-pressed={collapsed}
+            title={collapsed ? 'Expandir menu' : 'Recolher menu'}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
           <button className="bc-icon-button bc-sidebar-close" type="button" onClick={onClose}>
             <Icon name="close" />
             <span className="sr-only">Fechar menu</span>
@@ -281,6 +299,7 @@ function Sidebar({
                 className={`bc-nav-link${active ? ' is-active' : ''}`}
                 to={item.href}
                 onClick={onClose}
+                title={item.label}
                 aria-current={active ? 'page' : undefined}
               >
                 <span className="bc-nav-icon"><ModuleIcon name={item.icon} /></span>
@@ -291,11 +310,11 @@ function Sidebar({
         </nav>
         <p className="bc-nav-caption bc-nav-caption-system"><span className="bc-nav-caption-mark" /> Sistema</p>
         <nav className="bc-nav bc-nav-system" aria-label="Sistema">
-          <Link className="bc-nav-link" to="/configuracoes" onClick={onClose}>
+          <Link className="bc-nav-link" to="/configuracoes" onClick={onClose} title="Configurações">
             <span className="bc-nav-icon"><ModuleIcon name="settings" /></span>
             <span className="bc-nav-label">Configurações</span>
           </Link>
-          <button className="bc-nav-link bc-nav-help" type="button" onClick={onHelp}>
+          <button className="bc-nav-link bc-nav-help" type="button" onClick={onHelp} title="Ajuda e suporte">
             <span className="bc-nav-icon"><ModuleIcon name="life-buoy" /></span>
             <span className="bc-nav-label">Ajuda e suporte</span>
           </button>
@@ -858,6 +877,7 @@ function ProductsPage() {
   const [modal, setModal] = useState<ModalState>(null);
   const [openMenuId, setOpenMenuId] = useState<number | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(lerSidebarRecolhida);
   const searchRef = useRef<HTMLInputElement>(null);
 
   const loadCatalog = useCallback(async (signal?: AbortSignal): Promise<boolean> => {
@@ -897,10 +917,6 @@ function ProductsPage() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        searchRef.current?.focus();
-      }
       if (event.key === 'Escape') {
         setModal(null);
         setOpenMenuId(null);
@@ -1035,11 +1051,12 @@ function ProductsPage() {
 
   async function handleDeactivate(product: Produto) {
     setOpenMenuId(null);
-    if (
-      !window.confirm(
-        `Inativar "${product.nome}"? O histórico será preservado. Produtos com saldo ativo não podem ser inativados.`
-      )
-    ) {
+    const confirmado = await confirmarAcao(
+      `Inativar "${product.nome}"? O histórico será preservado. Produtos com saldo ativo não podem ser inativados.`,
+      'Inativar produto',
+      'Inativar'
+    );
+    if (!confirmado) {
       return;
     }
     try {
@@ -1105,12 +1122,18 @@ function ProductsPage() {
   const avatar = initials(user.nome);
 
   return (
-    <div className="bc-app bc-products-app min-h-screen">
+    <div className={`bc-app bc-products-app min-h-screen${sidebarCollapsed ? ' has-collapsed-sidebar' : ''}`}>
       <Sidebar
         user={user}
         open={sidebarOpen}
+        collapsed={sidebarCollapsed}
         reduceMotion={reduceMotion}
         onClose={() => setSidebarOpen(false)}
+        onToggleCollapsed={() => {
+          const next = !sidebarCollapsed;
+          setSidebarCollapsed(next);
+          salvarSidebarRecolhida(next);
+        }}
         onLogout={() => void handleLogout()}
         onHelp={() => showNotice('success', 'Ajuda e suporte será conectado nesta etapa do produto.')}
       />
@@ -1136,6 +1159,8 @@ function ProductsPage() {
               <input
                 ref={searchRef}
                 aria-label="Buscar produtos"
+                aria-keyshortcuts="/"
+                title="Pressione / ou Ctrl+K para pesquisar"
                 type="search"
                 placeholder="Buscar produto, SKU..."
                 value={searchTerm}
@@ -1172,7 +1197,7 @@ function ProductsPage() {
               <button className="bc-button-secondary" type="button" onClick={handleExport}>
                 <Icon name="download" size={15} /> Exportar CSV
               </button>
-              <Link className="bc-button-primary" to="/formulario-produto">
+              <Link className="bc-button-primary" to="/formulario-produto" data-shortcut="new">
                 <Icon name="plus" size={16} /> Cadastrar produto
               </Link>
             </div>

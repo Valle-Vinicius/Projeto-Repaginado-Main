@@ -1,5 +1,10 @@
 import { API_URL, fetchAPI } from '../../js/core/api.js';
-import { esc, formatarData } from '../../js/core/index.js';
+import {
+  esc,
+  formatarData,
+  salvarFiltros as salvarFiltrosCore,
+  carregarFiltros as carregarFiltrosCore,
+} from '../../js/core/index.js';
 import {
   esconderCarregamento,
   conectarBuscaTopbar,
@@ -8,7 +13,12 @@ import {
 
 const VALIDADE_API_URL = `${API_URL}/validade`;
 
-const estado = { itens: [], status: 'TODOS', busca: '' };
+const filtrosPersistidos = carregarFiltrosCore('validade');
+const estado = {
+  itens: [],
+  status: filtrosPersistidos.status || 'TODOS',
+  busca: filtrosPersistidos.busca || '',
+};
 const $ = (seletor) => document.querySelector(seletor);
 
 window.BabycareCore.tornarBreadcrumbClicavel();
@@ -100,6 +110,7 @@ async function carregar() {
 function atualizarFiltros() {
   estado.status = $('#validityStatus').value;
   estado.busca = $('#validitySearch').value.trim();
+  salvarFiltrosCore('validade', { status: estado.status, busca: estado.busca });
   carregar();
 }
 
@@ -115,19 +126,25 @@ $('#validitySearch')?.addEventListener(
   })()
 );
 $('#refreshValidity')?.addEventListener('click', carregar);
-conectarBuscaTopbar($('#validitySearch'));
 window.addEventListener('load', esconderCarregamento);
 
 async function inicializar() {
   await atualizarUsuario();
-  const statusUrl = new URLSearchParams(window.location.search).get('status');
+  const parametrosUrl = new URLSearchParams(window.location.search);
+  const statusUrl = parametrosUrl.get('status');
   if (
     statusUrl &&
     [...$('#validityStatus').options].some((opcao) => opcao.value === statusUrl)
   ) {
     estado.status = statusUrl;
-    $('#validityStatus').value = statusUrl;
   }
+  if (parametrosUrl.has('busca')) estado.busca = parametrosUrl.get('busca') || '';
+  if (![...$('#validityStatus').options].some((opcao) => opcao.value === estado.status)) {
+    estado.status = 'TODOS';
+  }
+  $('#validityStatus').value = estado.status;
+  $('#validitySearch').value = estado.busca;
+  conectarBuscaTopbar($('#validitySearch'));
   await carregar();
 }
 

@@ -23,7 +23,6 @@ const elementos = {};
 function selecionarElementos() {
   const ids = [
     'openSidebarButton',
-    'topbarSearch',
     'periodSelect',
     'refreshButton',
     'metricProducts',
@@ -953,16 +952,20 @@ function configurarNavegacao() {
     );
   });
 
-  elementos.topbarSearch?.addEventListener('search', () => {
-    if (elementos.topbarSearch.value.trim()) {
-      mostrarToast('A busca geral será conectada aos módulos nas próximas etapas.');
-    }
-  });
 }
 
 function configurarControles() {
+  const filtrosPersistidos = window.BabycareCore.carregarFiltros('dashboard-legacy');
+  if ([...elementos.periodSelect.options].some((opcao) => opcao.value === filtrosPersistidos.periodo)) {
+    dashboardState.periodo = filtrosPersistidos.periodo;
+    elementos.periodSelect.value = filtrosPersistidos.periodo;
+  }
+
   elementos.periodSelect?.addEventListener('change', () => {
     dashboardState.periodo = elementos.periodSelect.value;
+    window.BabycareCore.salvarFiltros('dashboard-legacy', {
+      periodo: dashboardState.periodo,
+    });
     carregarDashboard();
   });
 

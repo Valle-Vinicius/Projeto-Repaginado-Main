@@ -13,6 +13,7 @@ import {
   formatarNumero,
   formatarDataHora,
   mostrarToast,
+  conectarBuscaTopbar,
   fazerLogout as fazerLogoutCore,
 } from '../../js/core/ui.js';
 
@@ -208,11 +209,7 @@ function setupAudit() {
     });
   });
   auditEl.logout?.addEventListener('click', fazerLogoutCore);
-  window.BabycareCore.configurarAtalhos({
-    onBuscaGlobal: () => {
-      auditEl.search?.focus();
-    },
-  });
+  conectarBuscaTopbar(auditEl.search);
 }
 
 window.addEventListener('load', () => {

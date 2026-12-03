@@ -13,6 +13,12 @@ import logo from '../../assets/images/babycare-logo.png';
 import { API_URL } from '../api';
 import { carregarDashboard } from './api';
 import ModuleIcon, { type ModuleIconName } from '../components/ModuleIcon';
+import {
+  carregarFiltros,
+  lerSidebarRecolhida,
+  salvarFiltros,
+  salvarSidebarRecolhida,
+} from '../../js/core/preferences.js';
 import type {
   AtividadeDashboard,
   DadosDashboard,
@@ -204,16 +210,20 @@ function Sidebar({
   user,
   data,
   open,
+  collapsed,
   reduceMotion,
   onClose,
+  onToggleCollapsed,
   onLogout,
   onHelp,
 }: {
   user: UsuarioDashboard;
   data: DadosDashboard | null;
   open: boolean;
+  collapsed: boolean;
   reduceMotion: boolean;
   onClose: () => void;
+  onToggleCollapsed: () => void;
   onLogout: () => void;
   onHelp: () => void;
 }) {
@@ -256,6 +266,18 @@ function Sidebar({
             <img src={logo} alt="Babycare" />
             <span className="bc-brand-caption">GESTÃO COM CUIDADO</span>
           </Link>
+          <button
+            className="bc-icon-button bc-sidebar-collapse"
+            type="button"
+            onClick={onToggleCollapsed}
+            aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
+            aria-pressed={collapsed}
+            title={collapsed ? 'Expandir menu' : 'Recolher menu'}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
           <button className="bc-icon-button bc-sidebar-close" type="button" onClick={onClose}>
             <Icon name="close" />
             <span className="sr-only">Fechar menu</span>
@@ -290,6 +312,7 @@ function Sidebar({
                 className={`bc-nav-link${active ? ' is-active' : ''}`}
                 to={item.href}
                 onClick={onClose}
+                title={item.label}
                 aria-current={active ? 'page' : undefined}
               >
                 <span className="bc-nav-icon"><ModuleIcon name={item.icon} /></span>
@@ -306,11 +329,11 @@ function Sidebar({
 
         <p className="bc-nav-caption bc-nav-caption-system"><span className="bc-nav-caption-mark" /> Sistema</p>
         <nav className="bc-nav bc-nav-system" aria-label="Sistema">
-          <Link className="bc-nav-link" to="/configuracoes" onClick={onClose}>
+          <Link className="bc-nav-link" to="/configuracoes" onClick={onClose} title="Configurações">
             <span className="bc-nav-icon"><ModuleIcon name="settings" /></span>
             <span className="bc-nav-label">Configurações</span>
           </Link>
-          <button className="bc-nav-link bc-nav-help" type="button" onClick={onHelp}>
+          <button className="bc-nav-link bc-nav-help" type="button" onClick={onHelp} title="Ajuda e suporte">
             <span className="bc-nav-icon"><ModuleIcon name="life-buoy" /></span>
             <span className="bc-nav-label">Ajuda e suporte</span>
           </button>
@@ -374,6 +397,8 @@ function DashboardHeader({
             ref={searchRef}
             type="search"
             aria-label="Buscar produtos"
+            aria-keyshortcuts="/"
+            title="Pressione / ou Ctrl+K para pesquisar"
             placeholder="Buscar produto, SKU..."
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
@@ -941,7 +966,12 @@ function DashboardPage() {
   const reduceMotion = useSystemReducedMotion();
   const navigate = useNavigate();
   const user = useMemo(readUsuario, []);
-  const [period, setPeriod] = useState<PeriodoDashboard>('30d');
+  const [period, setPeriod] = useState<PeriodoDashboard>(() => {
+    const saved = carregarFiltros('dashboard-spa').periodo;
+    return PERIOD_OPTIONS.some((option) => option.value === saved)
+      ? (saved as PeriodoDashboard)
+      : '30d';
+  });
   const [data, setData] = useState<DadosDashboard | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -949,6 +979,7 @@ function DashboardPage() {
   const [toast, setToast] = useState('');
   const [refreshToken, setRefreshToken] = useState(0);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(lerSidebarRecolhida);
   const [search, setSearch] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
   const toastTimer = useRef<number | null>(null);
@@ -1004,15 +1035,8 @@ function DashboardPage() {
   }, []);
 
   useEffect(() => {
-    const shortcut = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        searchRef.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', shortcut);
-    return () => window.removeEventListener('keydown', shortcut);
-  }, []);
+    salvarFiltros('dashboard-spa', { periodo: period });
+  }, [period]);
 
   useEffect(() => {
     return () => {
@@ -1059,13 +1083,19 @@ function DashboardPage() {
   const dateLabel = `Hoje é ${today.charAt(0).toUpperCase()}${today.slice(1)}.`;
 
   return (
-    <div className="bc-app min-h-screen font-sans">
+    <div className={`bc-app min-h-screen font-sans${sidebarCollapsed ? ' has-collapsed-sidebar' : ''}`}>
       <Sidebar
         user={user}
         data={data}
         open={sidebarOpen}
+        collapsed={sidebarCollapsed}
         reduceMotion={reduceMotion}
         onClose={() => setSidebarOpen(false)}
+        onToggleCollapsed={() => {
+          const next = !sidebarCollapsed;
+          setSidebarCollapsed(next);
+          salvarSidebarRecolhida(next);
+        }}
         onLogout={() => void handleLogout()}
         onHelp={() => showToast('Ajuda e suporte será conectado nesta etapa do produto.')}
       />
@@ -1109,7 +1139,7 @@ function DashboardPage() {
                 <Icon name="refresh" className={refreshing ? 'is-spinning' : undefined} />
                 <span>{refreshing ? 'Atualizando' : 'Atualizar'}</span>
               </button>
-              <Link className="bc-primary-action" to="/estoque?acao=entrada">
+              <Link className="bc-primary-action" to="/estoque?acao=entrada" data-shortcut="new">
                 <span aria-hidden="true">+</span> Nova movimentação
               </Link>
             </div>

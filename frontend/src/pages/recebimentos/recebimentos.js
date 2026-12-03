@@ -366,11 +366,6 @@ function configurar() {
       item.hidden = Boolean(termo) && !item.textContent.toLocaleLowerCase('pt-BR').includes(termo);
     });
   });
-  window.BabycareCore.configurarAtalhos({
-    onBuscaGlobal: () => {
-      el.busca?.focus();
-    },
-  });
   adicionarContadorCaracteres();
   conectarBuscaTopbar(el.busca);
   el.logout?.addEventListener('click', fazerLogoutCore);

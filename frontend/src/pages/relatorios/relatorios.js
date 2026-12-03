@@ -7,7 +7,6 @@ import {
   formatarNumero,
   formatarData,
   mostrarToast,
-  conectarBuscaTopbar,
   exportarCSV,
 } from '../../js/core/ui.js';
 
@@ -505,13 +504,7 @@ function configurar() {
     sessionStorage.removeItem('babycareUsuario');
     location.href = './login.html';
   });
-  window.BabycareCore.configurarAtalhos({
-    onBuscaGlobal: () => {
-      el.period?.focus();
-    },
-  });
   window.BabycareCore.adicionarContadorCaracteres();
-  conectarBuscaTopbar(el.period);
 }
 
 configurar();

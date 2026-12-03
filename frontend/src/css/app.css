@@ -103,6 +103,123 @@
   background: var(--bc-danger);
 }
 
+.confirm-overlay {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--bc-overlay);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+.confirm-overlay.aberto {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.confirm-modal {
+  width: min(420px, calc(100vw - 32px));
+  padding: 24px;
+  color: var(--bc-text);
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-border);
+  border-radius: var(--bc-radius-md);
+  box-shadow: var(--bc-shadow-md);
+  transform: scale(0.96);
+  transition: transform 180ms ease;
+}
+
+.confirm-overlay.aberto .confirm-modal {
+  transform: scale(1);
+}
+
+.confirm-form {
+  display: grid;
+}
+
+.confirm-title {
+  margin: 0 0 8px;
+  color: var(--bc-text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.confirm-message {
+  margin: 0 0 20px;
+  color: var(--bc-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.confirm-field {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 20px;
+  color: var(--bc-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.confirm-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  color: var(--bc-text);
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-border-strong);
+  border-radius: var(--bc-radius-sm);
+  font: inherit;
+}
+
+.confirm-input:focus {
+  border-color: var(--bc-primary);
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.confirm-cancel,
+.confirm-ok {
+  min-height: 36px;
+  padding: 8px 16px;
+  border-radius: var(--bc-radius-sm);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.confirm-cancel {
+  color: var(--bc-text-secondary);
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-border);
+}
+
+.confirm-cancel:hover {
+  background: var(--bc-surface-subtle);
+}
+
+.confirm-ok {
+  color: var(--bc-surface);
+  background: var(--bc-danger);
+  border: 1px solid var(--bc-danger);
+}
+
+.confirm-ok:hover {
+  background: var(--bc-danger-hover);
+  border-color: var(--bc-danger-hover);
+}
+
 .ui-skeleton {
   background: linear-gradient(90deg, var(--bc-surface-subtle) 25%, var(--bc-skeleton-highlight) 50%, var(--bc-surface-subtle) 75%);
   background-size: 400% 100%;

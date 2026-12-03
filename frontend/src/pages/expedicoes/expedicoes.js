@@ -296,11 +296,6 @@ function configurar() {
     });
   });
   el.logout?.addEventListener('click', fazerLogoutCore);
-  window.BabycareCore.configurarAtalhos({
-    onBuscaGlobal: () => {
-      el.search?.focus();
-    },
-  });
   adicionarContadorCaracteres();
   conectarBuscaTopbar(el.search);
 }
